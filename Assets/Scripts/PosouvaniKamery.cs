@@ -1,4 +1,6 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
 public class PosouvaniKamery : MonoBehaviour
 {
@@ -29,7 +31,15 @@ public class PosouvaniKamery : MonoBehaviour
                 transform.position += Mathf.Pow(Input.mousePosition.x - (Screen.width * 4 / 5f), 2) * Vector3.right * Time.deltaTime / 1475f; // kvadratická funkce - max 100, min 0
             }
         }*/
+        Posun();        
+    }
 
+    public void Posun(){
+        if(EventSystem.current.IsPointerOverGameObject()){
+            return;
+        }
+
+        
         if((transform.position.x > okrajL || vpravo) && Input.mousePosition.x < Screen.width / 5f && Input.mousePosition.x > 0 && Input.mousePosition.y > 0 && Input.mousePosition.y < Screen.height){
             transform.position += Mathf.Pow(Input.mousePosition.x - Screen.width / 5f, 2) * Vector3.left * Time.deltaTime / 1475f; // kvadratická funkce - max 100, min 0
             vpravo = false;
