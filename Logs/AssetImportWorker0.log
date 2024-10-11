@@ -226,3 +226,23 @@ Start importing Assets/Prefabs/Canvas.prefab using Guid(90c8f9c2db49b0a40b3388c0
  -> (artifact id: 'bbf248ec2b1e507b7f9240cc93cc3c67') in 0.0533924 seconds
 Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 70
 
+========================================================================
+Received Import Request.
+  Time since last request: 377.864463 seconds.
+  path: Assets/Images/guma.png
+  artifactKey: Guid(0c32b551e07065445a59f3d213e7a23a) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Images/guma.png using Guid(0c32b551e07065445a59f3d213e7a23a) Importer(815301076,1909f56bfc062723c751e8b465ee728b) (PreviewImporter)[PhysX] Initialized MultithreadedTaskDispatcher with 2 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 2 workers.
+ -> (artifact id: '358c2ebaf32117da317af4c62d79b0e7') in 0.0283934 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 40.643090 seconds.
+  path: Assets/Images/zeme.png
+  artifactKey: Guid(c7abfcd7a5a8c96439aa3e8f93803a7a) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Images/zeme.png using Guid(c7abfcd7a5a8c96439aa3e8f93803a7a) Importer(815301076,1909f56bfc062723c751e8b465ee728b) (PreviewImporter)[PhysX] Initialized MultithreadedTaskDispatcher with 2 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 2 workers.
+ -> (artifact id: '2ade247d77cfc43dbd1c3656817b6ebb') in 0.0256301 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
