@@ -15,12 +15,34 @@ public class ZemeCollision : MonoBehaviour
 
     void Update(){
         pos = transform.position;
+
+        Vector2 rayPos = new Vector2(transform.position.x, transform.position.y - (transform.localScale.y / 2));
+        RaycastHit2D hit = Physics2D.Raycast(rayPos, Vector2.down, 0.25f);
+
+        Vector2 newpos = new Vector2(transform.position.x, transform.position.y + Vector2.down.y * 0.5f);
+        Debug.DrawLine(rayPos, newpos, Color.red);
+
+        if (hit.collider != null){
+            if(colide)
+                return;
+
+            Vector2 rayPosL = new Vector2(transform.position.x - (transform.localScale.x / 2), transform.position.y);
+            RaycastHit2D rayCollL = Physics2D.Raycast(rayPos, Vector2.left, transform.localScale.x);
+
+            newpos = new Vector2(transform.position.x + Vector2.left.x * (transform.localScale.x / 2), transform.position.y);
+            Debug.DrawLine(rayPosL, newpos, Color.green);
+
+            /*if (rayCollL.collider.gameObject.tag == "zeme"){
+                Debug.Log("negr");
+            }*/
+        }
     }
 
     void OnTriggerEnter2D(Collider2D collider)
     {
         if(colide)
             return;
+
 
         if (collider.gameObject.tag == "zeme")
         {

@@ -19,17 +19,16 @@ public class NewMonoBehaviourScript : MonoBehaviour
     {
         if (Input.GetKey(KeyCode.Mouse0))
         {
-            if(!MouseOverObject()){
-                if(time == 0){
-                    switch(menu.zvoleno){
-                        case 4: zeme(); break;
-                    }
+            if(time == 0){
+                switch(menu.zvoleno){
+                    case 3: guma(); break;
+                    case 4: zeme(); break;
                 }
-
-                time += Time.deltaTime;
-                if(time > timeout)
-                    time = 0;
             }
+
+            time += Time.deltaTime;
+            if(time > timeout)
+                time = 0;
         }
         else time = 0;
     }
@@ -43,7 +42,22 @@ public class NewMonoBehaviourScript : MonoBehaviour
         return hit.collider != null;
     }
 
+    void guma(){
+        Vector2 pos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+        RaycastHit2D hit = Physics2D.Raycast(pos, Vector2.zero);
+        if (hit.collider != null){
+            Debug.Log(hit.collider.gameObject);
+            GameObject coll = hit.collider.gameObject;
+            if(coll.tag != "zeme")
+                return;
+
+            Destroy(coll);
+        }
+    }
+
     void zeme(){
+        if(MouseOverObject())
+            return;
         Vector2 pos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
         Instantiate(zemePrefab, new Vector2(pos.x, pos.y), Quaternion.identity);
     }
