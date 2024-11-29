@@ -258,3 +258,5 @@ MonoBehaviour:
   colide: 0
   size: {x: 0, y: 0, z: 0}
   pos: {x: 0, y: 0, z: 0}
+  velikostVektoruDolu: 0.25
+  velikostVektoruStrany: 2
