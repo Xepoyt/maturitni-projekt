@@ -486,7 +486,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   kamera: {fileID: 0}
-  rychlost: 0.2
+  rychlost: 0.1
 --- !u!1 &7934836818579700405
 GameObject:
   m_ObjectHideFlags: 0
