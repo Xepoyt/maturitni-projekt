@@ -166,7 +166,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.95, y: 0.95}
+  m_Size: {x: 1, y: 0.95}
   m_EdgeRadius: 0
 --- !u!50 &4302093225595353852
 Rigidbody2D:
@@ -180,7 +180,7 @@ Rigidbody2D:
   m_Simulated: 1
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 1
-  m_Mass: 0.225625
+  m_Mass: 0.2375
   m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_GravityScale: 1
@@ -194,7 +194,7 @@ Rigidbody2D:
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
-  m_Constraints: 0
+  m_Constraints: 4
 --- !u!114 &5141332539949392451
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -211,5 +211,5 @@ MonoBehaviour:
   size: {x: 0, y: 0, z: 0}
   pos: {x: 0, y: 0, z: 0}
   onGround: 0
-  velikostVektoruDolu: 0.1
+  odStrany: 0.2
   velikostVektoruStrany: 0.4

@@ -2,36 +2,66 @@ using UnityEngine;
 
 public class ZemeCollision : MonoBehaviour
 {
-    public GameObject zemePrefab;
-    public Vector3 size;
+    public GameObject zemePrefab;  
+    public Vector3 size;            
     public Vector3 pos;
     public bool onGround;
-    public float velikostVektoruDolu = 1;
+    public float odStrany = 0.1f;
     public float velikostVektoruStrany = 1;
+    private Vector3 size2;
+    private Vector3 pos2;
 
     void Start(){
         size = transform.localScale;
         pos = transform.position;
         onGround = false;
+        size2 = new Vector3(0, 0, 0);
+        pos2 = new Vector3(0, 0, 0);
     }
 
     void Update(){
         pos = transform.position;
         size = transform.localScale;
 
-        Vector2 rayPos = new Vector2(pos.x, pos.y - (size.y / 2f));
+        /*Vector2 rayPos = new Vector2(pos.x, pos.y - (size.y / 2f));
         RaycastHit2D hit = Physics2D.Raycast(rayPos, Vector2.down, velikostVektoruDolu);
 
         Vector2 newpos = new Vector2(pos.x, rayPos.y - velikostVektoruDolu);
-        Debug.DrawLine(rayPos, newpos, Color.red);
-
-        /*Vector2 rayPos = new Vector2(pos.x - (size.x / 2f), pos.y - (size.y / 2f) - velikostVektoruDolu);
-        RaycastHit2D hit = Physics2D.Raycast(rayPos, Vector2.right, size.x);
-
-        Vector2 newpos = new Vector2(rayPos.x + size.x, rayPos.y);
         Debug.DrawLine(rayPos, newpos, Color.red);*/
 
-        if (hit.collider != null){
+        //Červený raycast kontrolující, jestli je něco pod objektem
+        Vector2 rayPos = new Vector2(pos.x - (size.x / 2f), pos.y - (size.y / 2f) - 0.05f);    //startovní pozice raycastu 
+        RaycastHit2D hit = Physics2D.Raycast(rayPos, Vector2.right, size.x);                   //vytváření raycastu
+
+        Vector2 newpos = new Vector2(rayPos.x + size.x, rayPos.y);              //pozice pro čáru
+        Debug.DrawLine(rayPos, newpos, Color.red);                              //čára
+
+
+        //Modrý raycast na levé straně kontrolující, jestli není roh ve vzduchu
+        Vector2 rayPosLeft = new Vector2(pos.x - (size.x / 2f), pos.y - (size.y / 2f) - 0.1f);
+        RaycastHit2D hitLeft = Physics2D.Raycast(rayPosLeft, Vector2.right, odStrany);
+
+        Vector2 newposLeft = new Vector2(rayPosLeft.x + odStrany, rayPosLeft.y);
+        Debug.DrawLine(rayPosLeft, newposLeft, Color.blue);
+
+        //Druhý modrý raycast na pravé straně
+        Vector2 rayPosRight = new Vector2(pos.x + (size.x / 2f), pos.y - (size.y / 2f) - 0.1f);
+        RaycastHit2D hitRight = Physics2D.Raycast(rayPosRight, Vector2.left, odStrany);
+
+        Vector2 newposRight = new Vector2(rayPosRight.x - odStrany, rayPosRight.y);
+        Debug.DrawLine(rayPosRight, newposRight, Color.blue);
+
+        if (hit.collider != null){  //pokud je něco pod objektem
+            if(hitLeft.collider == null || hitRight.collider == null){  //pokud je jedna nebo druhá strana ve vzduchu
+                size2 = hit.collider.gameObject.GetComponent<ZemeCollision>().size;
+                pos2 = hit.collider.gameObject.GetComponent<ZemeCollision>().pos;
+
+                if(hitLeft.collider == null)
+                    this.transform.position = new Vector3(pos2.x - (size2.x / 2) - (size.x / 2), pos2.y, 0);    //přemístění vedle spodního blocku
+                else this.transform.position = new Vector3(pos2.x + (size2.x / 2) + (size.x / 2), pos2.y, 0);
+                return;
+            }
+
             onGround = true;
 
             Vector2 rayPosL = new Vector2(pos.x - (size.x / 2f) - 0.1f, pos.y);
@@ -39,9 +69,6 @@ public class ZemeCollision : MonoBehaviour
 
             newpos = new Vector2(rayPosL.x - velikostVektoruStrany, pos.y);
             Debug.DrawLine(rayPosL, newpos, Color.green);
-
-            Vector3 size2 = new Vector3(0, 0, 0);
-            Vector3 pos2 = new Vector3(0, 0, 0);
 
             if (rayCollL.collider != null && rayCollL.collider.gameObject.tag == "zeme"){
                 if(!rayCollL.collider.gameObject.GetComponent<ZemeCollision>().onGround)
