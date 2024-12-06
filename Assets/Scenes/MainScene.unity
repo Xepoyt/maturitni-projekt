@@ -131,6 +131,7 @@ GameObject:
   - component: {fileID: 2113674039}
   - component: {fileID: 2113674042}
   - component: {fileID: 2113674043}
+  - component: {fileID: 2113674044}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -272,8 +273,8 @@ MonoBehaviour:
   okrajP: 61
   vlevo: 0
   vpravo: 0
---- !u!1001 &700552680858810216
-PrefabInstance:
+--- !u!114 &2113674044
+MonoBehaviour:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Modification:
