@@ -46,7 +46,7 @@ Camera:
   m_Enabled: 1
   serializedVersion: 2
   m_ClearFlags: 2
-  m_BackGroundColor: {r: 0, g: 0.76465064, b: 0.9433962, a: 0}
+  m_BackGroundColor: {r: 0.75294125, g: 0.9176471, b: 0.83921576, a: 0}
   m_projectionMatrixMode: 1
   m_GateFitMode: 2
   m_FOVAxisMode: 0
@@ -170,4 +170,4 @@ MonoBehaviour:
   menu: {fileID: 0}
   zemePrefab: {fileID: 2096543480450644155, guid: bac51f7ca7155ee40ac729df95b70143, type: 3}
   seminkoPrefab: {fileID: 7325283776887468608, guid: f1eed52bcd5dca340b5bebcacfef07a8, type: 3}
-  timeout: 0.1
+  timeout: 0.05

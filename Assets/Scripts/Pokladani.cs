@@ -2,7 +2,7 @@ using UnityEngine;
 using System.Collections;
 using UnityEngine.EventSystems;
 
-public class NewMonoBehaviourScript : MonoBehaviour
+public class Pokladani : MonoBehaviour
 {
     public Menu menu;
     public GameObject zemePrefab;
@@ -57,7 +57,7 @@ public class NewMonoBehaviourScript : MonoBehaviour
         if (hit.collider != null){
             Debug.Log(hit.collider.gameObject);
             GameObject coll = hit.collider.gameObject;
-            if(coll.tag != "zeme")
+            if(!coll.CompareTag("zeme") && !coll.CompareTag("seminko"))
                 return;
 
             Destroy(coll);
