@@ -43,7 +43,7 @@ public class SeminkoCollision : MonoBehaviour
         }
 
 
-        //tomasovo kod zkopirovanej z ZemeCollision.cs
+        //*tomasovo kod zkopirovanej z ZemeCollision.cs
 
         Vector2 rayPos = new Vector2(pos.x - (size.x / 2f), pos.y - (size.y / 2f) - 0.05f);    //startovní pozice raycastu 
         RaycastHit2D hit = Physics2D.Raycast(rayPos, Vector2.right, size.x);                   //vytváření raycastu
@@ -72,8 +72,8 @@ public class SeminkoCollision : MonoBehaviour
                 Vector3 pos2 = hit.collider.gameObject.GetComponent<ZemeCollision>().pos;
 
                 if(hitLeft.collider == null)
-                    this.transform.position = new Vector3(pos2.x - (size2.x / 2) - (size.x / 2), pos2.y, 0);    //přemístění vedle spodního blocku
-                else this.transform.position = new Vector3(pos2.x + (size2.x / 2) + (size.x / 2), pos2.y, 0);
+                    transform.position = new Vector3(pos2.x - (size2.x / 2) - (size.x / 2), pos2.y, 0);    //přemístění vedle spodního blocku
+                else transform.position = new Vector3(pos2.x + (size2.x / 2) + (size.x / 2), pos2.y, 0);
                 return;
             }
         }

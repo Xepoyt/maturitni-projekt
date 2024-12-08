@@ -2,20 +2,23 @@ using UnityEngine;
 
 public class PtakNPC : NPCParentClass
 {
+    
+    public Sprite[] sprites;
     public override Vector2 ZpracujCil()
     {
-        //RaycastHit2D hit;
+        ////RaycastHit2D hit;
         Vector2 bod = cil;
 
-        //!hit.collider.gameObject.CompareTag("zeme") && !hit.collider.gameObject.CompareTag("voda") - uzitecna podminka
-        /*    
-        do{
-            hit = Physics2D.Raycast(bod, Vector2.zero);
-            bod.y += 0.5f;
-        }while((hit.collider == null)?false:(hit.collider.gameObject.CompareTag("zeme") || hit.collider.gameObject.CompareTag("voda")));
+        //(!hit.collider.gameObject.CompareTag("zeme") && !hit.collider.gameObject.CompareTag("voda")) - uzitecna podminka
+        /*
+        //do{
+        //    hit = Physics2D.Raycast(bod, Vector2.zero);
+        //    bod.y += 0.5f;
+        //}while((hit.collider == null)?false:(hit.collider.gameObject.CompareTag("zeme") || hit.collider.gameObject.CompareTag("voda")));
         */
 
         //Debug.Log(bod);
+
         return bod;
     }
 
@@ -37,11 +40,8 @@ public class PtakNPC : NPCParentClass
         return (Vector2)transform.position == zpracovanyCil;
     }
 
-    public override bool KontrolaZdaNazivu()
+    public override void NastavSprite()
     {
-        Vector2 bod = transform.position;
-        Collider2D hit = Physics2D.OverlapCircle(bod, 0.25f, nebezpeci);
-
-        return hit == null;
+        gameObject.GetComponent<SpriteRenderer>().sprite = sprites[Random.Range(0, sprites.Length)]; //nastaveni random spritu z pole v inspectoru
     }
 }

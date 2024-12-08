@@ -21,7 +21,10 @@ public class ZemeCollision : MonoBehaviour
 
     void Update(){
         pos = transform.position;
-        size = transform.localScale;
+        size = gameObject.GetComponent<SpriteRenderer>().size; //*bere velikost ze spritu protoze localScale nemenim aby se spravne opakovala textura
+        //! z toho plyne, ze vsude, kde se u raycastu pouziva hodnota, ktera plyne z velikosti, musi se velikost jeste navic vydelit dvema (tudiz, kde se uz predtim delila dvema, tak ctyrma)
+        // ^ uprimne si nejsem jistej proc, promin, ale funguje to tak a jinak ne
+        //spravoval jsem jenom bugy co jsem tu nadelal ja, na tvoje jsem nesahal
 
         /*Vector2 rayPos = new Vector2(pos.x, pos.y - (size.y / 2f));
         RaycastHit2D hit = Physics2D.Raycast(rayPos, Vector2.down, velikostVektoruDolu);
@@ -30,22 +33,22 @@ public class ZemeCollision : MonoBehaviour
         Debug.DrawLine(rayPos, newpos, Color.red);*/
 
         //Červený raycast kontrolující, jestli je něco pod objektem
-        Vector2 rayPos = new Vector2(pos.x - (size.x / 2f), pos.y - (size.y / 2f) - 0.05f);    //startovní pozice raycastu 
-        RaycastHit2D hit = Physics2D.Raycast(rayPos, Vector2.right, size.x);                   //vytváření raycastu
+        Vector2 rayPos = new Vector2(pos.x - (size.x / 4f), pos.y - (size.y / 4f) - 0.05f);    //startovní pozice raycastu 
+        RaycastHit2D hit = Physics2D.Raycast(rayPos, Vector2.right, size.x / 2f);                   //vytváření raycastu
 
-        Vector2 newpos = new Vector2(rayPos.x + size.x, rayPos.y);              //pozice pro čáru
+        Vector2 newpos = new Vector2(rayPos.x + (size.x / 2f), rayPos.y);              //pozice pro čáru
         Debug.DrawLine(rayPos, newpos, Color.red);                              //čára
 
 
         //Modrý raycast na levé straně kontrolující, jestli není roh ve vzduchu
-        Vector2 rayPosLeft = new Vector2(pos.x - (size.x / 2f), pos.y - (size.y / 2f) - 0.1f);
+        Vector2 rayPosLeft = new Vector2(pos.x - (size.x / 4f), pos.y - (size.y / 4f) - 0.1f);
         RaycastHit2D hitLeft = Physics2D.Raycast(rayPosLeft, Vector2.right, odStrany);
 
         Vector2 newposLeft = new Vector2(rayPosLeft.x + odStrany, rayPosLeft.y);
         Debug.DrawLine(rayPosLeft, newposLeft, Color.blue);
 
         //Druhý modrý raycast na pravé straně
-        Vector2 rayPosRight = new Vector2(pos.x + (size.x / 2f), pos.y - (size.y / 2f) - 0.1f);
+        Vector2 rayPosRight = new Vector2(pos.x + (size.x / 4f), pos.y - (size.y / 4f) - 0.1f);
         RaycastHit2D hitRight = Physics2D.Raycast(rayPosRight, Vector2.left, odStrany);
 
         Vector2 newposRight = new Vector2(rayPosRight.x - odStrany, rayPosRight.y);
@@ -57,14 +60,14 @@ public class ZemeCollision : MonoBehaviour
                 pos2 = hit.collider.gameObject.GetComponent<ZemeCollision>().pos;
 
                 if(hitLeft.collider == null)
-                    this.transform.position = new Vector3(pos2.x - (size2.x / 2) - (size.x / 2), pos2.y, 0);    //přemístění vedle spodního blocku
-                else this.transform.position = new Vector3(pos2.x + (size2.x / 2) + (size.x / 2), pos2.y, 0);
+                    this.transform.position = new Vector3(pos2.x - (size2.x / 4f) - (size.x / 4f), pos2.y, 0);    //přemístění vedle spodního blocku
+                else this.transform.position = new Vector3(pos2.x + (size2.x / 4f) + (size.x / 4f), pos2.y, 0);
                 return;
             }
 
             onGround = true;
 
-            Vector2 rayPosL = new Vector2(pos.x - (size.x / 2f) - 0.1f, pos.y);
+            Vector2 rayPosL = new Vector2(pos.x - (size.x / 4f) - 0.1f, pos.y);
             RaycastHit2D rayCollL = Physics2D.Raycast(rayPosL, Vector2.left, velikostVektoruStrany);
 
             newpos = new Vector2(rayPosL.x - velikostVektoruStrany, pos.y);
@@ -85,8 +88,8 @@ public class ZemeCollision : MonoBehaviour
                 zemePrefab.transform.position = new Vector3(0, 0, 0);
 
                 Transform squareChild = zemePrefab.transform.Find("Square");
-                squareChild.localScale = new Vector3(size.x + size2.x, size.y, 1);
-                squareChild.position = new Vector3(pos.x - (size2.x / 2f), lowerY, 0);
+                squareChild.gameObject.GetComponent<SpriteRenderer>().size = new Vector2(size.x + size2.x, size.y);
+                squareChild.position = new Vector3(pos.x - (size2.x / 4f), lowerY, 0);
                 squareChild.eulerAngles = Vector3.forward * 0;
 
                 Instantiate(zemePrefab, new Vector3(0, 0, 0), Quaternion.identity);

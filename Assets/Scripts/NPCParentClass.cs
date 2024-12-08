@@ -13,6 +13,7 @@ public abstract class NPCParentClass : MonoBehaviour
     void Start()
     {
         rychlost = Random.Range(rychlostMinMax.x, rychlostMinMax.y);
+        NastavSprite();
     }
 
     // Update is called once per frame
@@ -50,5 +51,14 @@ public abstract class NPCParentClass : MonoBehaviour
     public abstract Vector2 ZpracujCil();
     public abstract void PohybKCili();
     public abstract bool KontrolaZdaVCili();
-    public abstract bool KontrolaZdaNazivu();
+    
+    public bool KontrolaZdaNazivu()
+    {
+        Vector2 bod = transform.position;
+        Collider2D hit = Physics2D.OverlapCircle(bod, 0.25f, nebezpeci);
+
+        return hit == null;
+    }
+
+    public abstract void NastavSprite();
 }

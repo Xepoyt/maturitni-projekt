@@ -144,4 +144,12 @@ MonoBehaviour:
   prekazka: 0
   nebezpeci:
     serializedVersion: 2
-    m_Bits: 576
+    m_Bits: 577
+  sprites:
+  - {fileID: 21300000, guid: 5321abe740202074e8e67408e5315e77, type: 3}
+  - {fileID: 21300000, guid: 4a772ccd3a84d9f47b7ccc6d37e8a41d, type: 3}
+  - {fileID: 21300000, guid: 37f5b25c13a9ed246ba5118eece4a3e9, type: 3}
+  - {fileID: 21300000, guid: d3b29bea1d5ffd447b00a9cda012890e, type: 3}
+  - {fileID: 21300000, guid: 17eaf6406a11c8545a6fcc58ec58f90e, type: 3}
+  - {fileID: 21300000, guid: aee7ffef936f48b48b6307a8ef32d2f7, type: 3}
+  - {fileID: 21300000, guid: fc0a54c268821b249916ab1cf4b411a8, type: 3}
