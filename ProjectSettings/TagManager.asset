@@ -5,11 +5,7 @@ TagManager:
   serializedVersion: 3
   tags:
   - zeme
-<<<<<<< HEAD
   - seminko
-  - voda
-=======
->>>>>>> TomasUnity
   layers:
   - Default
   - TransparentFX
@@ -17,19 +13,11 @@ TagManager:
   - 
   - Water
   - UI
-<<<<<<< HEAD
-  - Zeme
-  - Seminko
-  - Ptak
-  - Voda
-  - Ryba
-=======
-  - voda
+  - WaterEffect
   - 
   - 
   - 
   - 
->>>>>>> TomasUnity
   - 
   - 
   - 
@@ -52,8 +40,8 @@ TagManager:
   - 
   - 
   m_SortingLayers:
-  - name: pozadi
-    uniqueID: 238336159
+  - name: Pozadi
+    uniqueID: 2697674683
     locked: 0
   - name: Default
     uniqueID: 0
