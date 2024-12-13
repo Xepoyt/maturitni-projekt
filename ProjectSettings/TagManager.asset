@@ -5,8 +5,11 @@ TagManager:
   serializedVersion: 3
   tags:
   - zeme
+<<<<<<< HEAD
   - seminko
   - voda
+=======
+>>>>>>> TomasUnity
   layers:
   - Default
   - TransparentFX
@@ -14,11 +17,19 @@ TagManager:
   - 
   - Water
   - UI
+<<<<<<< HEAD
   - Zeme
   - Seminko
   - Ptak
   - Voda
   - Ryba
+=======
+  - voda
+  - 
+  - 
+  - 
+  - 
+>>>>>>> TomasUnity
   - 
   - 
   - 
