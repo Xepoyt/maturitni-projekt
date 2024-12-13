@@ -19,6 +19,8 @@ public abstract class NPCParentClass : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if(gameObject.GetComponent<Grabbable>().drzeno) return;
+
         if(KontrolaZdaVCili() || prekazka){
             prekazka = false;
             cil = VybratCil();
@@ -51,14 +53,12 @@ public abstract class NPCParentClass : MonoBehaviour
     public abstract Vector2 ZpracujCil();
     public abstract void PohybKCili();
     public abstract bool KontrolaZdaVCili();
-    
-    public bool KontrolaZdaNazivu()
-    {
+
+    public virtual bool KontrolaZdaNazivu(){
         Vector2 bod = transform.position;
         Collider2D hit = Physics2D.OverlapCircle(bod, 0.25f, nebezpeci);
 
         return hit == null;
     }
-
     public abstract void NastavSprite();
 }

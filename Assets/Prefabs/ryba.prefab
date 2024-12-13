@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 5697377927108951813}
   - component: {fileID: 2210894472965509367}
   - component: {fileID: 8508584538952817566}
-  m_Layer: 10
+  m_Layer: 8
   m_Name: ryba
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -147,4 +147,4 @@ MonoBehaviour:
     m_Bits: 65
   voda:
     serializedVersion: 2
-    m_Bits: 512
+    m_Bits: 128

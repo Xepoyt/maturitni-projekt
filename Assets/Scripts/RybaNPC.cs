@@ -49,4 +49,15 @@ public class RybaNPC : NPCParentClass
     {
         gameObject.GetComponent<SpriteRenderer>().color = Color.HSVToRGB(Random.Range(0f, 1f), 0.5f, 1f);
     }
+
+    
+    public override bool KontrolaZdaNazivu()
+    {
+        Vector2 bod = transform.position;
+        Collider2D hit = Physics2D.OverlapCircle(bod, 0.25f, nebezpeci);
+        Collider2D hitVoda = Physics2D.OverlapCircle(bod, 0.125f, voda);
+        Debug.Log(hitVoda != null);
+
+        return hit == null && hitVoda != null;
+    }
 }

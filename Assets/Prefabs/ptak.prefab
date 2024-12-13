@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 1484882010925026055}
   - component: {fileID: 5036754189186353767}
   - component: {fileID: 422888201686827227}
+  - component: {fileID: 2629334797629942129}
   m_Layer: 8
   m_Name: ptak
   m_TagString: Untagged
@@ -144,7 +145,7 @@ MonoBehaviour:
   prekazka: 0
   nebezpeci:
     serializedVersion: 2
-    m_Bits: 577
+    m_Bits: 193
   sprites:
   - {fileID: 21300000, guid: 5321abe740202074e8e67408e5315e77, type: 3}
   - {fileID: 21300000, guid: 4a772ccd3a84d9f47b7ccc6d37e8a41d, type: 3}
@@ -153,3 +154,16 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 17eaf6406a11c8545a6fcc58ec58f90e, type: 3}
   - {fileID: 21300000, guid: aee7ffef936f48b48b6307a8ef32d2f7, type: 3}
   - {fileID: 21300000, guid: fc0a54c268821b249916ab1cf4b411a8, type: 3}
+--- !u!114 &2629334797629942129
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1535742813666317579}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 318b5093f8dd57b40880dd2ee0fe70c2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  drzeno: 0
