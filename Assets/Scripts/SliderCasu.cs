@@ -3,20 +3,11 @@ using UnityEngine.UI;
 
 public class SliderCasu : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
+    public int cas = 0;
 
     public void ZmenaCasu(){
-        switch (gameObject.GetComponent<Slider>().value)
+        cas = (int)gameObject.GetComponent<Slider>().value;
+        switch (cas)
         {
             case 0:
                 Debug.Log("zmena casu - pravek"); break;

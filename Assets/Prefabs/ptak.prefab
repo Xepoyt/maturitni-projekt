@@ -124,8 +124,8 @@ CircleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0.15918857}
-  m_Radius: 0.34081143
+  m_Offset: {x: -0.013907194, y: 0.15918851}
+  m_Radius: 0.51696944
 --- !u!114 &422888201686827227
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -143,6 +143,7 @@ MonoBehaviour:
   rychlostMinMax: {x: 8, y: 12}
   rychlost: 0
   prekazka: 0
+  velikost: 1
   nebezpeci:
     serializedVersion: 2
     m_Bits: 193
@@ -167,3 +168,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   drzeno: 0
+  kamera: {fileID: 0}

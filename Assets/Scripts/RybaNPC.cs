@@ -22,7 +22,7 @@ public class RybaNPC : NPCParentClass
 
     public override void PohybKCili()
     {
-        Vector2 bod = Vector2.MoveTowards(transform.position, zpracovanyCil, rychlost * Time.deltaTime);
+        Vector2 bod = Vector2.MoveTowards(transform.position, zpracovanyCil, rychlost * 50 * Time.deltaTime);
         Collider2D hit = Physics2D.OverlapCircle(bod, 0.75f, nebezpeci);
         if(hit != null){
             Debug.Log("prekazka");
@@ -56,7 +56,7 @@ public class RybaNPC : NPCParentClass
         Vector2 bod = transform.position;
         Collider2D hit = Physics2D.OverlapCircle(bod, 0.25f, nebezpeci);
         Collider2D hitVoda = Physics2D.OverlapCircle(bod, 0.125f, voda);
-        Debug.Log(hitVoda != null);
+        ////Debug.Log(hitVoda != null);
 
         return hit == null && hitVoda != null;
     }

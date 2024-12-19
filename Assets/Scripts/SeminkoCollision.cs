@@ -4,6 +4,7 @@ public class SeminkoCollision : MonoBehaviour
 {
     public Sprite[] sprites;
     public float odStrany = 0.1f;
+    public bool roste = false;
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -17,6 +18,14 @@ public class SeminkoCollision : MonoBehaviour
     {
         //TODO: zaridit aby se kontrola neprovadela kazdy update (kvuli vykonu)
         Kontrola();
+
+        //po 10s od zasazeni znicit seminko, spawnout strom
+        //TODO: seminko pod vodou -> ?chaluha?
+        if(transform.hasChanged && !roste){
+            Debug.Log("rostu");
+            roste = true;
+            Invoke("Rust", 10);
+        }
     }
 
     void OnCollisionEnter2D(Collision2D col){
@@ -68,14 +77,18 @@ public class SeminkoCollision : MonoBehaviour
 
         if (hit.collider != null){  //pokud je něco pod objektem
             if(hitLeft.collider == null || hitRight.collider == null){  //pokud je jedna nebo druhá strana ve vzduchu
-                Vector3 size2 = hit.collider.gameObject.GetComponent<ZemeCollision>().size;
+                //* tady zacinaji moje upravy
                 Vector3 pos2 = hit.collider.gameObject.GetComponent<ZemeCollision>().pos;
 
                 if(hitLeft.collider == null)
-                    transform.position = new Vector3(pos2.x - (size2.x / 2) - (size.x / 2), pos2.y, 0);    //přemístění vedle spodního blocku
-                else transform.position = new Vector3(pos2.x + (size2.x / 2) + (size.x / 2), pos2.y, 0);
-                return;
+                    transform.position = new Vector3(pos2.x - (size.x * 1.5f), pos2.y, 0);    //přemístění vedle spodního blocku
+                else transform.position = new Vector3(pos2.x + (size.x * 1.5f), pos2.y, 0);
             }
         }
+    }
+
+    void Rust(){
+        Instantiate(GameObject.Find("Main Camera").GetComponent<Pokladani>().stromPrefab, new Vector3(transform.position.x, transform.position.y + 1.58f, transform.position.z), Quaternion.identity);
+        Destroy(gameObject);
     }
 }
