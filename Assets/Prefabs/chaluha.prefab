@@ -154,7 +154,7 @@ MonoBehaviour:
   - {fileID: -337414882, guid: a3353e1289de3b348ac65862df3e7cb5, type: 3}
   nebezpeci:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 64
 --- !u!50 &8252309708996123479
 Rigidbody2D:
   serializedVersion: 5
@@ -181,7 +181,7 @@ Rigidbody2D:
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
-  m_Constraints: 0
+  m_Constraints: 4
 --- !u!114 &1205846729890642280
 MonoBehaviour:
   m_ObjectHideFlags: 0
