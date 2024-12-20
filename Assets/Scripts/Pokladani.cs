@@ -7,6 +7,7 @@ public class Pokladani : MonoBehaviour
     public Menu menu;
     public GameObject zemePrefab;
     public GameObject seminkoPrefab;
+    public GameObject vodaPrefab;
     private float time;
     public float timeout = 0.1f;
 
@@ -23,6 +24,7 @@ public class Pokladani : MonoBehaviour
             if(time == 0){
                 switch(menu.zvoleno){
                     case 0: seminko(); break;
+                    case 1: voda(); break;
                     case 3: guma(); break;
                     case 4: zeme(); break;
                 }
@@ -49,6 +51,13 @@ public class Pokladani : MonoBehaviour
             return;
         Vector2 pos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
         Instantiate(seminkoPrefab, new Vector2(pos.x, pos.y), Quaternion.identity);
+    }
+
+    void voda(){
+        if(MouseOverObject())
+            return;
+        Vector2 pos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+        Instantiate(vodaPrefab, new Vector2(pos.x, pos.y), Quaternion.identity);
     }
 
     void guma(){

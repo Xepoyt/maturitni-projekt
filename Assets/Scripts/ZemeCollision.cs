@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections;
 
 public class ZemeCollision : MonoBehaviour
 {
@@ -42,16 +43,16 @@ public class ZemeCollision : MonoBehaviour
 
         //Modrý raycast na levé straně kontrolující, jestli není roh ve vzduchu
         Vector2 rayPosLeft = new Vector2(pos.x - (size.x / 4f), pos.y - (size.y / 4f) - 0.1f);
-        RaycastHit2D hitLeft = Physics2D.Raycast(rayPosLeft, Vector2.right, odStrany);
+        RaycastHit2D hitLeft = Physics2D.Raycast(rayPosLeft, Vector2.right, odStrany * size.x);
 
-        Vector2 newposLeft = new Vector2(rayPosLeft.x + odStrany, rayPosLeft.y);
+        Vector2 newposLeft = new Vector2(rayPosLeft.x + odStrany * size.x, rayPosLeft.y);
         Debug.DrawLine(rayPosLeft, newposLeft, Color.blue);
 
         //Druhý modrý raycast na pravé straně
         Vector2 rayPosRight = new Vector2(pos.x + (size.x / 4f), pos.y - (size.y / 4f) - 0.1f);
-        RaycastHit2D hitRight = Physics2D.Raycast(rayPosRight, Vector2.left, odStrany);
+        RaycastHit2D hitRight = Physics2D.Raycast(rayPosRight, Vector2.left, odStrany * size.x);
 
-        Vector2 newposRight = new Vector2(rayPosRight.x - odStrany, rayPosRight.y);
+        Vector2 newposRight = new Vector2(rayPosRight.x - odStrany * size.x, rayPosRight.y);
         Debug.DrawLine(rayPosRight, newposRight, Color.blue);
 
         if (hit.collider != null){  //pokud je něco pod objektem
@@ -102,50 +103,4 @@ public class ZemeCollision : MonoBehaviour
             onGround = false;
         }
     }
-
-    /*void OnTriggerEnter2D(Collider2D collider)
-    {
-        if(colide)
-            return;
-
-
-        if (collider.gameObject.tag == "zeme")
-        {
-            var direction = transform.InverseTransformPoint(collider.transform.position);
-
-            if(direction.y > 0.5 || direction.y < -0.5)
-                return;
-            
-            collider.gameObject.GetComponent<ZemeCollision>().colide = true;
-            colide = true;
-
-            Vector3 size2 = collider.gameObject.GetComponent<ZemeCollision>().size;
-            Vector3 pos2 = collider.gameObject.GetComponent<ZemeCollision>().pos;
-
-            Vector3 currpos = pos;
-            float posuvnik = size2.x;
-            if(size2.x > size.x || (size2.x == size.x && pos2.y < pos.y)){
-                currpos = pos2;
-                posuvnik = size.x;
-            }
-            else{
-                posuvnik *= -1;
-            }
-            if(direction.x > 0)
-                posuvnik *= -1;
-
-            zemePrefab.transform.position = new Vector3(0, 0, 0);
-
-            Transform squareChild = zemePrefab.transform.Find("Square");
-            squareChild.localScale = new Vector3(size.x + size2.x, size.y, 1);
-            squareChild.position = new Vector3(currpos.x + (posuvnik / 2), currpos.y, 0);
-
-            squareChild.GetComponent<BoxCollider2D>().size = new Vector2(1 + (1 / (squareChild.localScale.x / squareChild.localScale.y)), 0.1f);
-
-            Instantiate(zemePrefab, new Vector3(0, 0, 0), Quaternion.identity);
-
-            Destroy(collider.transform.parent.gameObject);
-            Destroy(this.transform.parent.gameObject);
-        }
-    }*/
 }
