@@ -9,7 +9,7 @@ public class Pokladani : MonoBehaviour
     public GameObject seminkoPrefab;
     public GameObject clovekPrefab;
     public GameObject stromPrefab;
-    //TODO: upravit prefab na strom
+    public GameObject chaluhaPrefab;
     //TODO: pokladani tvora
         //polozi se vajicko, po 10s se vylihne: jestli bylo na zemi -> krava; jestli bylo na strome -> ptak; jestli bylo ve vode -> ryba
     private float time;

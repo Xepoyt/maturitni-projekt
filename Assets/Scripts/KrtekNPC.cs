@@ -23,7 +23,7 @@ public class KrtekNPC : NPCParentClass
 
     public override void PohybKCili()
     {
-        Vector2 bod = Vector2.MoveTowards(transform.position, zpracovanyCil, rychlost * 500 * Time.deltaTime);
+        Vector2 bod = Vector2.MoveTowards(transform.position, zpracovanyCil, rychlost * 50 * Time.deltaTime);
         Collider2D hit = Physics2D.OverlapCircle(bod, 0.75f, nebezpeci);
         if(hit != null){
             Debug.Log("prekazka");

@@ -178,7 +178,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   cil: {x: 0, y: 0}
   zpracovanyCil: {x: 0, y: 0}
-  rychlostMinMax: {x: 5, y: 7}
+  rychlostMinMax: {x: 3, y: 5}
   rychlost: 0.1
   prekazka: 0
   velikost: 2
