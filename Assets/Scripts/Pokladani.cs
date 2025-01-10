@@ -7,9 +7,14 @@ public class Pokladani : MonoBehaviour
     public Menu menu;
     public GameObject zemePrefab;
     public GameObject seminkoPrefab;
-    public GameObject vodaPrefab;
+    public GameObject clovekPrefab;
+    public GameObject stromPrefab;
+    public GameObject chaluhaPrefab;
+    //TODO: pokladani tvora
+        //polozi se vajicko, po 10s se vylihne: jestli bylo na zemi -> krava; jestli bylo na strome -> ptak; jestli bylo ve vode -> ryba
     private float time;
     public float timeout = 0.1f;
+    public bool grabbing = false;
 
     private void Start()
     {
@@ -27,6 +32,7 @@ public class Pokladani : MonoBehaviour
                     case 1: voda(); break;
                     case 3: guma(); break;
                     case 4: zeme(); break;
+                    case 5: clovek(); break;
                 }
             }
 
@@ -43,7 +49,7 @@ public class Pokladani : MonoBehaviour
 
         RaycastHit2D hit = Physics2D.Raycast(mousePosition, Vector2.zero);
 
-        return hit.collider != null || EventSystem.current.IsPointerOverGameObject();
+        return hit.collider != null || EventSystem.current.IsPointerOverGameObject() || grabbing;
     }
 
     void seminko(){
@@ -78,5 +84,12 @@ public class Pokladani : MonoBehaviour
             return;
         Vector2 pos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
         Instantiate(zemePrefab, new Vector2(pos.x, pos.y), Quaternion.identity);
+    }
+
+    void clovek(){
+        if(MouseOverObject())
+            return;
+        Vector2 pos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+        Instantiate(clovekPrefab, new Vector2(pos.x, pos.y), Quaternion.identity);
     }
 }

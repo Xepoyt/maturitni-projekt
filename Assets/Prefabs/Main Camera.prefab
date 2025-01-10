@@ -170,4 +170,8 @@ MonoBehaviour:
   menu: {fileID: 0}
   zemePrefab: {fileID: 3922956662227690500, guid: d84bcec11a25d9a4fa984f0df2f702a3, type: 3}
   seminkoPrefab: {fileID: 7325283776887468608, guid: f1eed52bcd5dca340b5bebcacfef07a8, type: 3}
+  clovekPrefab: {fileID: 7717785998548564793, guid: a7e9f5411546a1747b9e2aeb418e5538, type: 3}
+  stromPrefab: {fileID: 6778459909044892302, guid: 6b963693ce48cf44eb09d2eda0c3e621, type: 3}
+  chaluhaPrefab: {fileID: 9144048523078501370, guid: 52cec683652963749bae676ae084ced3, type: 3}
   timeout: 0.05
+  grabbing: 0

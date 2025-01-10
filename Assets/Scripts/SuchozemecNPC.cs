@@ -1,0 +1,57 @@
+using UnityEngine;
+
+public class SuchozemecNPC : NPCParentClass
+{
+    public Sprite[] sprites;
+    public float maxVyskaSchodu = 1;
+    public float minDelkaSchodu = 0.2f;
+    public float delkaTvora = 1;
+    public float vyskaTvora = 1;
+
+    public override bool KontrolaZdaVCili()
+    {
+        return transform.position.x == cil.x;
+    }
+
+    public override void NastavSprite()
+    {
+        gameObject.GetComponent<SpriteRenderer>().sprite = sprites[Random.Range(0, sprites.Length)]; //nastaveni random spritu z pole v inspectoru
+    }
+
+    public override void PohybKCili()
+    {
+        RaycastHit2D hit;
+        Vector2 bod = Vector2.MoveTowards(transform.position, new Vector2(zpracovanyCil.x, transform.position.y), rychlost * Time.deltaTime);
+        bod.y -= vyskaTvora;
+        //kontrola zda je pred npc prekazka
+        if(bod.x > transform.position.x){
+            hit = Physics2D.Raycast(new Vector2(bod.x + delkaTvora, bod.y), Vector2.right, 0.1f, nebezpeci);
+            Debug.DrawLine(new Vector2(bod.x + delkaTvora, bod.y), new Vector2(bod.x + delkaTvora + 0.1f, bod.y), Color.red);
+        }
+        else{
+            hit = Physics2D.Raycast(new Vector2(bod.x - delkaTvora, bod.y), Vector2.left, 0.1f, nebezpeci);
+            Debug.DrawLine(new Vector2(bod.x - delkaTvora, bod.y), new Vector2(bod.x - delkaTvora - 0.1f, bod.y), Color.red);
+        }
+        //kontrola zda je prekazka vystoupatelny schod
+        if(hit.collider != null){
+            Debug.Log("naraz");
+            RaycastHit2D vodorovno = Physics2D.Raycast(new Vector2(bod.x - minDelkaSchodu - delkaTvora, bod.y + (1.5f * maxVyskaSchodu)), Vector2.right, 2*minDelkaSchodu + 2*delkaTvora, nebezpeci);
+            Debug.DrawLine(new Vector2(bod.x - minDelkaSchodu - delkaTvora, bod.y + (1.5f * maxVyskaSchodu)), new Vector2(bod.x + minDelkaSchodu + delkaTvora, bod.y + (1.5f * maxVyskaSchodu)), Color.cyan);
+            if(vodorovno.collider != null){
+                if(vodorovno.collider.gameObject.CompareTag("zeme")){
+                    prekazka = true;
+                    Debug.Log("prekazka");
+                    return;
+                }
+            }
+            bod.y += maxVyskaSchodu;
+        }
+        transform.position = new Vector3(bod.x, bod.y + vyskaTvora, transform.position.z);
+
+    }
+
+    public override Vector2 ZpracujCil()
+    {
+        return cil;
+    }
+}
