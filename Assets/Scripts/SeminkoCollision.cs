@@ -4,6 +4,9 @@ public class SeminkoCollision : MonoBehaviour
 {
     public Sprite[] sprites;
     public float odStrany = 0.1f;
+    public bool roste = false;
+    public LayerMask nebezpeci;
+    public LayerMask voda;
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -15,14 +18,25 @@ public class SeminkoCollision : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if(gameObject.GetComponent<Grabbable>().drzeno) return;
+        ////Debug.DrawLine(new Vector2(transform.position.x - transform.localScale.x / 2, transform.position.y + 0.25f), new Vector2(transform.position.x + transform.localScale.x / 2, transform.position.y + 0.25f), Color.blue);
+
         //TODO: zaridit aby se kontrola neprovadela kazdy update (kvuli vykonu)
         Kontrola();
+
+        //po 10s od zasazeni znicit seminko, spawnout strom
+        //TODO: seminko pod vodou -> ?chaluha?
+        if(transform.hasChanged && !roste){
+            Debug.Log("rostu");
+            roste = true;
+            Invoke("Rust", 10);
+        }
     }
 
     void OnCollisionEnter2D(Collision2D col){
         Debug.Log("kolize");
 
-        if(!col.gameObject.CompareTag("zeme")){ //pokud se seminko dotkne neco jineho nez zeme nebo jineho seminka
+        if(!col.gameObject.CompareTag("zeme")){ //pokud se seminko dotkne neco jineho nez zeme
             Debug.Log("niceni");
             Destroy(gameObject);
             return;
@@ -32,7 +46,7 @@ public class SeminkoCollision : MonoBehaviour
     void Kontrola(){
         Vector3 pos = transform.position;
         Vector3 size = transform.localScale;
-        RaycastHit2D vrsek = Physics2D.Raycast(new Vector2(pos.x - 0.15f, pos.y + 0.6f), Vector2.right, 0.15f); //raycast nad seminkem
+        RaycastHit2D vrsek = Physics2D.Raycast(new Vector2(pos.x - 0.15f, pos.y + 0.6f), Vector2.right, 0.15f, nebezpeci); //raycast nad seminkem
         Debug.DrawLine(new Vector2(pos.x - 0.15f, pos.y + 0.6f), new Vector2(pos.x + 0.15f, pos.y + 0.6f), Color.magenta); //vykresleni raycastu ve scene
 
         while(vrsek.collider != null){
@@ -68,14 +82,33 @@ public class SeminkoCollision : MonoBehaviour
 
         if (hit.collider != null){  //pokud je něco pod objektem
             if(hitLeft.collider == null || hitRight.collider == null){  //pokud je jedna nebo druhá strana ve vzduchu
-                Vector3 size2 = hit.collider.gameObject.GetComponent<ZemeCollision>().size;
+                //* tady zacinaji moje upravy
                 Vector3 pos2 = hit.collider.gameObject.GetComponent<ZemeCollision>().pos;
 
                 if(hitLeft.collider == null)
-                    transform.position = new Vector3(pos2.x - (size2.x / 2) - (size.x / 2), pos2.y, 0);    //přemístění vedle spodního blocku
-                else transform.position = new Vector3(pos2.x + (size2.x / 2) + (size.x / 2), pos2.y, 0);
-                return;
+                    transform.position = new Vector3(pos2.x - (size.x * 1.5f), pos2.y, 0);    //přemístění vedle spodního blocku
+                else transform.position = new Vector3(pos2.x + (size.x * 1.5f), pos2.y, 0);
             }
         }
+    }
+
+    void Rust(){
+
+        //v - pokud je seminko pod vodou
+        RaycastHit2D podVodou = Physics2D.Raycast(new Vector2(transform.position.x - transform.localScale.x / 2, transform.position.y + 0.25f), Vector2.right, transform.localScale.x, voda);
+        if(podVodou.collider != null){
+            RaycastHit2D hloubka = Physics2D.Raycast(new Vector2(transform.position.x - transform.localScale.x / 2, transform.position.y + 1.58f), Vector2.right, transform.localScale.x, voda);
+            if(hloubka.collider != null){
+                Instantiate(GameObject.Find("Main Camera").GetComponent<Pokladani>().chaluhaPrefab, new Vector3(transform.position.x, transform.position.y + 0.58f, transform.position.z), Quaternion.identity);
+            }
+            else{ //voda neni dost hluboka aby se vesla chaluha
+                Destroy(gameObject);
+            }
+        }
+
+        //v - pokud neni
+        else Instantiate(GameObject.Find("Main Camera").GetComponent<Pokladani>().stromPrefab, new Vector3(transform.position.x, transform.position.y + 1.58f, transform.position.z), Quaternion.identity);
+        
+        Destroy(gameObject);
     }
 }

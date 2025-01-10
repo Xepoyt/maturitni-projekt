@@ -7,7 +7,7 @@ public abstract class NPCParentClass : MonoBehaviour
     public Vector2 rychlostMinMax;
     public float rychlost;
     public bool prekazka = false;
-
+    public int velikost = 1;
     public LayerMask nebezpeci;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -19,6 +19,8 @@ public abstract class NPCParentClass : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if(gameObject.GetComponent<Grabbable>().drzeno) return;
+
         if(KontrolaZdaVCili() || prekazka){
             prekazka = false;
             cil = VybratCil();
@@ -41,24 +43,22 @@ public abstract class NPCParentClass : MonoBehaviour
     }
     public void Otaceni(){
         if(zpracovanyCil.x < transform.position.x){
-            transform.localScale = new Vector3(-1, 1, 1);
+            transform.localScale = new Vector3(-velikost, velikost, 1);
         }
         else{
-            transform.localScale = new Vector3(1, 1, 1);
+            transform.localScale = new Vector3(velikost, velikost, 1);
         }
     }
 
     public abstract Vector2 ZpracujCil();
     public abstract void PohybKCili();
     public abstract bool KontrolaZdaVCili();
-    
-    public bool KontrolaZdaNazivu()
-    {
+
+    public virtual bool KontrolaZdaNazivu(){
         Vector2 bod = transform.position;
         Collider2D hit = Physics2D.OverlapCircle(bod, 0.25f, nebezpeci);
 
         return hit == null;
     }
-
     public abstract void NastavSprite();
 }

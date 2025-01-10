@@ -13,7 +13,8 @@ GameObject:
   - component: {fileID: 1015597463312226587}
   - component: {fileID: 8338335228605185508}
   - component: {fileID: 2772223136503003655}
-  m_Layer: 7
+  - component: {fileID: 8870755130544744890}
+  m_Layer: 10
   m_Name: seminko
   m_TagString: seminko
   m_Icon: {fileID: 0}
@@ -78,7 +79,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: -1
   m_Sprite: {fileID: 1651720841120545121, guid: ae163de5324ae2e4d8de997a3a738e3f, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -133,6 +134,13 @@ MonoBehaviour:
   - {fileID: 1651720841120545121, guid: ae163de5324ae2e4d8de997a3a738e3f, type: 3}
   - {fileID: 2530736503596737670, guid: ae163de5324ae2e4d8de997a3a738e3f, type: 3}
   odStrany: 0.4
+  roste: 0
+  nebezpeci:
+    serializedVersion: 2
+    m_Bits: 1089
+  voda:
+    serializedVersion: 2
+    m_Bits: 0
 --- !u!61 &2772223136503003655
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -179,3 +187,17 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.40368694, y: 0.7426512}
   m_EdgeRadius: 0
+--- !u!114 &8870755130544744890
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7325283776887468608}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 318b5093f8dd57b40880dd2ee0fe70c2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  drzeno: 0
+  kamera: {fileID: 0}

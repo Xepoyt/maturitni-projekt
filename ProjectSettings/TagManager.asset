@@ -4,8 +4,9 @@
 TagManager:
   serializedVersion: 3
   tags:
-  - zeme
   - seminko
+  - zeme
+  - voda
   layers:
   - Default
   - TransparentFX
@@ -13,12 +14,12 @@ TagManager:
   - 
   - Water
   - UI
-  - WaterEffect
-  - 
-  - 
-  - 
-  - 
-  - 
+  - Zeme
+  - Voda
+  - Tvor
+  - Tvor_Suchozemec
+  - Seminko
+  - Rostlina
   - 
   - 
   - 
@@ -40,8 +41,8 @@ TagManager:
   - 
   - 
   m_SortingLayers:
-  - name: Pozadi
-    uniqueID: 2697674683
+  - name: pozadi
+    uniqueID: 4008414485
     locked: 0
   - name: Default
     uniqueID: 0
