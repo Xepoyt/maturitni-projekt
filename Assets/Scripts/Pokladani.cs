@@ -15,6 +15,8 @@ public class Pokladani : MonoBehaviour
     public GameObject stromPrefab;
     public GameObject chaluhaPrefab;
     public GameObject vodaPrefab;
+    public GameObject vajickoPrefab;
+    public GameObject vajickoVObjektuPrefab;
     //TODO: pokladani tvora
         //polozi se vajicko, po 10s se vylihne: jestli bylo na zemi -> krava; jestli bylo na strome -> ptak; jestli bylo ve vode -> ryba; jestli bylo ?v zemi? -> krtek
     private float time;
@@ -36,6 +38,7 @@ public class Pokladani : MonoBehaviour
                 switch(menu.zvoleno){
                     case 0: seminko(); break;
                     case 1: voda(); break;
+                    case 2: tvor(); break;
                     case 3: guma(); break;
                     case 4: zeme(); break;
                     case 5: clovek(); break;
@@ -70,6 +73,21 @@ public class Pokladani : MonoBehaviour
             return;
         Vector2 pos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
         Instantiate(vodaPrefab, new Vector2(pos.x, pos.y), Quaternion.identity, transformy.transform.GetChild(herniObdobi).transform);
+    }
+
+    void tvor(){
+        Vector2 pos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+        RaycastHit2D hit = Physics2D.Raycast(pos, Vector2.zero);
+        if (hit.collider != null){
+            GameObject coll = hit.collider.gameObject;
+            if(!coll.CompareTag("zeme") && !coll.CompareTag("voda"))
+                return;
+
+            Instantiate(vajickoVObjektuPrefab, new Vector2(pos.x, pos.y), Quaternion.identity, transformy.transform.GetChild(herniObdobi).transform);
+            return;
+        }
+
+        Instantiate(vajickoPrefab, new Vector2(pos.x, pos.y), Quaternion.identity, transformy.transform.GetChild(herniObdobi).transform);
     }
 
     void guma(){

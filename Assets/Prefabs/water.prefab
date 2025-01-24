@@ -12,9 +12,9 @@ GameObject:
   - component: {fileID: 1882696266571313306}
   - component: {fileID: -1351388368646311955}
   - component: {fileID: 2214588718920544009}
-  m_Layer: 6
+  m_Layer: 7
   m_Name: water
-  m_TagString: Untagged
+  m_TagString: voda
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
