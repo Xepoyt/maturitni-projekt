@@ -93,7 +93,7 @@ public class ZemeCollision : MonoBehaviour
                 squareChild.position = new Vector3(pos.x - (size2.x / 4f), lowerY, 0);
                 squareChild.eulerAngles = Vector3.forward * 0;
 
-                Instantiate(zemePrefab, new Vector3(0, 0, 0), Quaternion.identity);
+                Instantiate(zemePrefab, new Vector3(0, 0, 0), Quaternion.identity, this.transform.parent.parent);
 
                 Destroy(rayCollL.collider.transform.parent.gameObject);
                 Destroy(this.transform.parent.gameObject);

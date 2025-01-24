@@ -13,6 +13,6 @@ public class ClovekNPC : SuchozemecNPC
         sliderCasu = GameObject.Find("Slider");
 
         sprites = new Sprite[][]{spritesPravek, spritesStredovek, spritesStoletiPary, spritesSoucasnost};
-        gameObject.GetComponent<SpriteRenderer>().sprite = sprites[sliderCasu.GetComponent<SliderCasu>().cas][Random.Range(0, sprites[sliderCasu.GetComponent<SliderCasu>().cas].Length)]; //nastaveni random spritu z pole v inspectoru + vyber pole podle obdobi
+        gameObject.GetComponent<SpriteRenderer>().sprite = sprites[sliderCasu.GetComponent<SliderCasu>().casStartu][Random.Range(0, sprites[sliderCasu.GetComponent<SliderCasu>().casStartu].Length)]; //nastaveni random spritu z pole v inspectoru + vyber pole podle obdobi
     }
 }

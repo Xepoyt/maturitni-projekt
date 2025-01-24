@@ -4,14 +4,19 @@ using UnityEngine.EventSystems;
 
 public class Pokladani : MonoBehaviour
 {
+    public GameObject transformy;
+    public GameObject sliderCasu;
+    public int herniObdobi = 0;
+
     public Menu menu;
     public GameObject zemePrefab;
     public GameObject seminkoPrefab;
     public GameObject clovekPrefab;
     public GameObject stromPrefab;
     public GameObject chaluhaPrefab;
+    public GameObject vodaPrefab;
     //TODO: pokladani tvora
-        //polozi se vajicko, po 10s se vylihne: jestli bylo na zemi -> krava; jestli bylo na strome -> ptak; jestli bylo ve vode -> ryba
+        //polozi se vajicko, po 10s se vylihne: jestli bylo na zemi -> krava; jestli bylo na strome -> ptak; jestli bylo ve vode -> ryba; jestli bylo ?v zemi? -> krtek
     private float time;
     public float timeout = 0.1f;
     public bool grabbing = false;
@@ -26,6 +31,7 @@ public class Pokladani : MonoBehaviour
     {
         if (Input.GetKey(KeyCode.Mouse0))
         {
+            herniObdobi = sliderCasu.GetComponent<SliderCasu>().casStartu;
             if(time == 0){
                 switch(menu.zvoleno){
                     case 0: seminko(); break;
@@ -56,14 +62,14 @@ public class Pokladani : MonoBehaviour
         if(MouseOverObject())
             return;
         Vector2 pos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
-        Instantiate(seminkoPrefab, new Vector2(pos.x, pos.y), Quaternion.identity);
+        Instantiate(seminkoPrefab, new Vector2(pos.x, pos.y), Quaternion.identity, transformy.transform.GetChild(herniObdobi).transform);
     }
 
     void voda(){
         if(MouseOverObject())
             return;
         Vector2 pos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
-        Instantiate(vodaPrefab, new Vector2(pos.x, pos.y), Quaternion.identity);
+        Instantiate(vodaPrefab, new Vector2(pos.x, pos.y), Quaternion.identity, transformy.transform.GetChild(herniObdobi).transform);
     }
 
     void guma(){
@@ -83,13 +89,13 @@ public class Pokladani : MonoBehaviour
         if(MouseOverObject())
             return;
         Vector2 pos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
-        Instantiate(zemePrefab, new Vector2(pos.x, pos.y), Quaternion.identity);
+        Instantiate(zemePrefab, new Vector2(pos.x, pos.y), Quaternion.identity, transformy.transform.GetChild(herniObdobi).transform);
     }
 
     void clovek(){
         if(MouseOverObject())
             return;
         Vector2 pos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
-        Instantiate(clovekPrefab, new Vector2(pos.x, pos.y), Quaternion.identity);
+        Instantiate(clovekPrefab, new Vector2(pos.x, pos.y), Quaternion.identity, transformy.transform.GetChild(herniObdobi).transform);
     }
 }
