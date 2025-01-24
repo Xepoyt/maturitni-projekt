@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 5518981521530332125}
   m_Layer: 8
   m_Name: ryba
-  m_TagString: Untagged
+  m_TagString: ryba
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -140,7 +140,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   cil: {x: 0, y: 0}
   zpracovanyCil: {x: 0, y: 0}
-  rychlostMinMax: {x: 6, y: 8}
+  rychlostMinMax: {x: 3, y: 5}
   rychlost: 0
   prekazka: 0
   velikost: 1

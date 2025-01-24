@@ -21,15 +21,20 @@ public class SuchozemecNPC : NPCParentClass
     public override void PohybKCili()
     {
         RaycastHit2D hit;
+        RaycastHit2D hitSchod;
         Vector2 bod = Vector2.MoveTowards(transform.position, new Vector2(zpracovanyCil.x, transform.position.y), rychlost * Time.deltaTime);
         bod.y -= vyskaTvora;
         //kontrola zda je pred npc prekazka
         if(bod.x > transform.position.x){
-            hit = Physics2D.Raycast(new Vector2(bod.x + delkaTvora, bod.y), Vector2.right, 0.1f, nebezpeci);
+            hit = Physics2D.Raycast(new Vector2(bod.x + delkaTvora, bod.y), Vector2.right, 0.25f, nebezpeci);
+            hitSchod = Physics2D.Raycast(new Vector2(bod.x + delkaTvora, bod.y), Vector2.right, 0.1f, nebezpeci);
+            Debug.DrawLine(new Vector2(bod.x + delkaTvora, bod.y), new Vector2(bod.x + delkaTvora + 0.25f, bod.y), Color.green);
             Debug.DrawLine(new Vector2(bod.x + delkaTvora, bod.y), new Vector2(bod.x + delkaTvora + 0.1f, bod.y), Color.red);
         }
         else{
-            hit = Physics2D.Raycast(new Vector2(bod.x - delkaTvora, bod.y), Vector2.left, 0.1f, nebezpeci);
+            hit = Physics2D.Raycast(new Vector2(bod.x - delkaTvora, bod.y), Vector2.left, 0.25f, nebezpeci);
+            hitSchod = Physics2D.Raycast(new Vector2(bod.x - delkaTvora, bod.y), Vector2.left, 0.1f, nebezpeci);
+            Debug.DrawLine(new Vector2(bod.x - delkaTvora, bod.y), new Vector2(bod.x - delkaTvora - 0.25f, bod.y), Color.green);
             Debug.DrawLine(new Vector2(bod.x - delkaTvora, bod.y), new Vector2(bod.x - delkaTvora - 0.1f, bod.y), Color.red);
         }
         //kontrola zda je prekazka vystoupatelny schod
@@ -44,7 +49,7 @@ public class SuchozemecNPC : NPCParentClass
                     return;
                 }
             }
-            bod.y += maxVyskaSchodu;
+            if(hitSchod.collider != null) bod.y += maxVyskaSchodu;
         }
         transform.position = new Vector3(bod.x, bod.y + vyskaTvora, transform.position.z);
 

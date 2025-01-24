@@ -23,7 +23,6 @@ public class CestovaniCasem : MonoBehaviour
         this.doCasu = doCasu;
 
         if(doCasu > zCasu){
-            //TODO: ulozit stav soucasnosti, aby se dal nacist pri ceste dozadu
             //*transformy.transform.GetChild(doCasu).gameObject = transformy.transform.GetChild(zCasu).gameObject;
             for (int i = 0; i < 3 - zCasu; i++)
             {
@@ -36,10 +35,9 @@ public class CestovaniCasem : MonoBehaviour
                 GameObject objekt = Instantiate(transformy.transform.GetChild(zCasu).gameObject, new Vector3(0, 0, 0), Quaternion.identity, transformy.transform);
                 objekt.SetActive(false);
             }
-            Invoke("prepnuti", 0.1f);
+            Invoke("prepnuti", 0.05f);
         }
         else{
-            //TODO: nacist stav ciloveho casu casu
             transformy.transform.GetChild(zCasu).gameObject.SetActive(false);
             transformy.transform.GetChild(doCasu).gameObject.SetActive(true);
         }
@@ -48,5 +46,67 @@ public class CestovaniCasem : MonoBehaviour
         transformy.transform.GetChild(zCasu).gameObject.SetActive(false);
         transformy.transform.GetChild(doCasu).gameObject.SetActive(true);
         Debug.Log(transformy.transform.GetChild(doCasu).gameObject);
+
+        if(zCasu < doCasu){
+            //spocitani tvoru jednotlivych druhu
+            int clovekCount = 0;
+            int kravaCount = 0;
+            int ptakCount = 0;
+            int rybaCount = 0;
+            int krtekCount = 0;
+
+            for(int i = 0; i < transformy.transform.GetChild(doCasu).childCount; i++){
+                GameObject objekt = transformy.transform.GetChild(doCasu).GetChild(i).gameObject;
+                if(objekt.CompareTag("clovek")) clovekCount++;
+                else if(objekt.CompareTag("krava")) kravaCount++;
+                else if(objekt.CompareTag("ptak")) ptakCount++;
+                else if(objekt.CompareTag("ryba")) rybaCount++;
+                else if(objekt.CompareTag("krtek")) krtekCount++;
+            }
+            Debug.Log("clovekCount: " + clovekCount);
+
+            //evoluce
+            int pocet = transformy.transform.GetChild(doCasu).childCount;
+            for(int i = 0; i < pocet; i++){
+                GameObject objekt = transformy.transform.GetChild(doCasu).GetChild(i).gameObject;
+                if(objekt.CompareTag("clovek") && clovekCount >= 2){
+                    //Debug.Log("mnozim lidi " + (Mathf.Pow(2, (doCasu - zCasu)) - 1) + "krat");
+                    for(int j = 0; j < Mathf.Pow(2, (doCasu - zCasu)) - 1; j++){
+                        Instantiate(objekt, objekt.transform.position, objekt.transform.rotation, objekt.transform.parent);
+                    }
+                }
+                else if(objekt.CompareTag("clovek")){
+                    Destroy(objekt);
+                }
+                else if(objekt.CompareTag("krava") && kravaCount >= 2){
+                    for(int j = 0; j < Mathf.Pow(2, (doCasu - zCasu)) - 1; j++)
+                        Instantiate(objekt, objekt.transform.position, objekt.transform.rotation, objekt.transform.parent);
+                }
+                else if(objekt.CompareTag("krava")){
+                    Destroy(objekt);
+                }
+                else if(objekt.CompareTag("ptak") && ptakCount >= 2){
+                    for(int j = 0; j < Mathf.Pow(2, (doCasu - zCasu)) - 1; j++)
+                        Instantiate(objekt, objekt.transform.position, objekt.transform.rotation, objekt.transform.parent);
+                }
+                else if(objekt.CompareTag("ptak")){
+                    Destroy(objekt);
+                }
+                else if(objekt.CompareTag("ryba") && rybaCount >= 2){
+                    for(int j = 0; j < Mathf.Pow(2, (doCasu - zCasu)) - 1; j++)
+                        Instantiate(objekt, objekt.transform.position, objekt.transform.rotation, objekt.transform.parent);
+                }
+                else if(objekt.CompareTag("ryba")){
+                    Destroy(objekt);
+                }
+                else if(objekt.CompareTag("krtek") && krtekCount >= 2){
+                    for(int j = 0; j < Mathf.Pow(2, (doCasu - zCasu)) - 1; j++)
+                        Instantiate(objekt, objekt.transform.position, objekt.transform.rotation, objekt.transform.parent);
+                }
+                else if(objekt.CompareTag("krtek")){
+                    Destroy(objekt);
+                }
+            }
+        }
     }
 }
