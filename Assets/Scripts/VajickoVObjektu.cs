@@ -2,6 +2,10 @@ using UnityEngine;
 
 public class VajickoVObjektu : MonoBehaviour
 {
+    public GameObject transformy;
+    public GameObject sliderCasu;
+    public int herniObdobi = 0;
+
     public int casVylihnuti = 2;
     public GameObject rybaPrefab;
     public GameObject krtekPrefab;
@@ -19,11 +23,14 @@ public class VajickoVObjektu : MonoBehaviour
     }
 
     void Vylihnout(){
+        herniObdobi = sliderCasu.GetComponent<SliderCasu>().casStartu;
         Debug.Log("vyhlihnuti");
         if(KontrolaZdaVeVode())
-            Instantiate(rybaPrefab, new Vector2(transform.position.x, transform.position.y), Quaternion.identity/*, transformy.transform.GetChild(herniObdobi).transform*/);
-        else if(KontrolaZdaVZemi())
-            Instantiate(krtekPrefab, new Vector2(transform.position.x, transform.position.y), Quaternion.identity/*, transformy.transform.GetChild(herniObdobi).transform*/);
+            Instantiate(rybaPrefab, new Vector2(transform.position.x, transform.position.y), Quaternion.identity, transformy.transform.GetChild(herniObdobi).transform);
+        else if(KontrolaZdaVZemi()){
+            Instantiate(krtekPrefab, new Vector2(transform.position.x, transform.position.y), Quaternion.identity, transformy.transform.GetChild(herniObdobi).transform);
+            // krtci se spawnujou, ale umíraj
+        }
         Destroy(gameObject);
     }
 

@@ -2,6 +2,10 @@ using UnityEngine;
 
 public class Vajicko : MonoBehaviour
 {
+    public GameObject transformy;
+    public GameObject sliderCasu;
+    public int herniObdobi = 0;
+
     public int casVylihnuti = 2;
     public GameObject kravaPrefab;
     public GameObject ptakPrefab;
@@ -20,11 +24,12 @@ public class Vajicko : MonoBehaviour
     }
 
     void Vylihnout(){
+        herniObdobi = sliderCasu.GetComponent<SliderCasu>().casStartu;
         Debug.Log("vyhlihnuti");
         if(KontrolaZdaNaStrome())
-            Instantiate(ptakPrefab, new Vector2(transform.position.x, transform.position.y), Quaternion.identity/*, transformy.transform.GetChild(herniObdobi).transform*/);
+            Instantiate(ptakPrefab, new Vector2(transform.position.x, transform.position.y), Quaternion.identity, transformy.transform.GetChild(herniObdobi).transform);
         else if(KontrolaZdaNaZemi())
-            Instantiate(kravaPrefab, new Vector2(transform.position.x, transform.position.y), Quaternion.identity/*, transformy.transform.GetChild(herniObdobi).transform*/);
+            Instantiate(kravaPrefab, new Vector2(transform.position.x, transform.position.y), Quaternion.identity, transformy.transform.GetChild(herniObdobi).transform);
         Destroy(gameObject);
     }
 
