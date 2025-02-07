@@ -20,7 +20,7 @@ public class Pokladani : MonoBehaviour
     //TODO: pokladani tvora
         //polozi se vajicko, po 10s se vylihne: jestli bylo na zemi -> krava; jestli bylo na strome -> ptak; jestli bylo ve vode -> ryba; jestli bylo ?v zemi? -> krtek
     private float time;
-    public float timeout = 0.1f;
+    public float timeout = 0.3f;
     public bool grabbing = false;
 
     private void Start()

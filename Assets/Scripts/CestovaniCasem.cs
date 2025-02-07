@@ -79,8 +79,31 @@ public class CestovaniCasem : MonoBehaviour
                     Destroy(objekt);
                 }
                 else if(objekt.CompareTag("krava") && kravaCount >= 2){
-                    for(int j = 0; j < Mathf.Pow(2, (doCasu - zCasu)) - 1; j++)
-                        Instantiate(objekt, objekt.transform.position, objekt.transform.rotation, objekt.transform.parent);
+                    /*
+                        30 % - 3 potomci
+                        35 % - 2 potomci
+                        20 % - 1 potomek
+                        15% - zadny potomek
+                    */
+                    for(int j = 0; j < doCasu - zCasu; j++){
+                        int r = Random.Range(0, 100);
+                        Debug.Log("šance: " + r);
+                        if(r < 30){ //3 potomci
+                            Instantiate(objekt, objekt.transform.position, objekt.transform.rotation, objekt.transform.parent);
+                            //! dát pozici o trochu nahoru, aby nepadaly ze světa
+                            if(j < (doCasu - zCasu) - 1)
+                                j--;
+                        }
+                        if(r < 65){ //2 potomci
+                            Instantiate(objekt, objekt.transform.position, objekt.transform.rotation, objekt.transform.parent);
+                            if(j < (doCasu - zCasu) - 1)
+                                j--;
+                        }
+                        if(r > 85){ //0 potomku
+                            Destroy(objekt);
+                        }
+                    }
+                    
                 }
                 else if(objekt.CompareTag("krava")){
                     Destroy(objekt);

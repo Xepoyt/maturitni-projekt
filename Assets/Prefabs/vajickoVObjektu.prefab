@@ -100,6 +100,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 37f63cde3d708ec47a12c726f3b6fadb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  pokladani: {fileID: 0}
+  herniObdobi: 0
   casVylihnuti: 2
   rybaPrefab: {fileID: 6028636135287391731, guid: df1c4a85d66a9504d83c9ffe8dbb4f72, type: 3}
   krtekPrefab: {fileID: 8961637628175227765, guid: bd82680e06d727a408aa0661c1aa5a7b, type: 3}

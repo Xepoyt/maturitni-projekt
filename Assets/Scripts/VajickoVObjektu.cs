@@ -2,9 +2,10 @@ using UnityEngine;
 
 public class VajickoVObjektu : MonoBehaviour
 {
+    public GameObject kamera;
     public GameObject transformy;
     public GameObject sliderCasu;
-    public int herniObdobi = 0;
+    public int herniObdobi;
 
     public int casVylihnuti = 2;
     public GameObject rybaPrefab;
@@ -14,6 +15,10 @@ public class VajickoVObjektu : MonoBehaviour
 
     void Start()
     {
+        kamera = GameObject.Find("Main Camera");
+        sliderCasu = kamera.GetComponent<Pokladani>().sliderCasu;
+        transformy = kamera.GetComponent<Pokladani>().transformy;
+        herniObdobi = kamera.GetComponent<Pokladani>().herniObdobi;
         Invoke("Vylihnout", casVylihnuti);
     }
 

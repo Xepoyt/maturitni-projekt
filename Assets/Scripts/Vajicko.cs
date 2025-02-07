@@ -2,9 +2,10 @@ using UnityEngine;
 
 public class Vajicko : MonoBehaviour
 {
+    public GameObject kamera;
     public GameObject transformy;
     public GameObject sliderCasu;
-    public int herniObdobi = 0;
+    public int herniObdobi;
 
     public int casVylihnuti = 2;
     public GameObject kravaPrefab;
@@ -15,6 +16,10 @@ public class Vajicko : MonoBehaviour
 
     void Start()
     {
+        kamera = GameObject.Find("Main Camera");
+        sliderCasu = kamera.GetComponent<Pokladani>().sliderCasu;
+        transformy = kamera.GetComponent<Pokladani>().transformy;
+        herniObdobi = kamera.GetComponent<Pokladani>().herniObdobi;
         Invoke("Vylihnout", casVylihnuti);
     }
 
@@ -24,7 +29,6 @@ public class Vajicko : MonoBehaviour
     }
 
     void Vylihnout(){
-        herniObdobi = sliderCasu.GetComponent<SliderCasu>().casStartu;
         Debug.Log("vyhlihnuti");
         if(KontrolaZdaNaStrome())
             Instantiate(ptakPrefab, new Vector2(transform.position.x, transform.position.y), Quaternion.identity, transformy.transform.GetChild(herniObdobi).transform);
