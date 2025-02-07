@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 4413886189232093428}
   m_Layer: 8
   m_Name: krtek
-  m_TagString: Untagged
+  m_TagString: krtek
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

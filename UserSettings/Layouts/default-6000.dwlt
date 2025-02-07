@@ -48,7 +48,11 @@ MonoBehaviour:
   m_MinSize: {x: 300, y: 100}
   m_MaxSize: {x: 24288, y: 16192}
   vertical: 0
+<<<<<<< HEAD
   controlID: 56
+=======
+  controlID: 45
+>>>>>>> 7f1689e1de62d456a18e9b508e8986d45f8428b5
   draggingID: 0
 --- !u!114 &3
 MonoBehaviour:
@@ -68,9 +72,15 @@ MonoBehaviour:
     x: 1466
     y: 0
     width: 454
+<<<<<<< HEAD
     height: 933
   m_MinSize: {x: 276, y: 76}
   m_MaxSize: {x: 4001, y: 4026}
+=======
+    height: 941
+  m_MinSize: {x: 275, y: 50}
+  m_MaxSize: {x: 4000, y: 4000}
+>>>>>>> 7f1689e1de62d456a18e9b508e8986d45f8428b5
   m_ActualView: {fileID: 13}
   m_Panes:
   - {fileID: 13}
@@ -94,9 +104,15 @@ MonoBehaviour:
     x: 0
     y: 0
     width: 363
+<<<<<<< HEAD
     height: 552
   m_MinSize: {x: 201, y: 226}
   m_MaxSize: {x: 4001, y: 4026}
+=======
+    height: 557
+  m_MinSize: {x: 200, y: 200}
+  m_MaxSize: {x: 4000, y: 4000}
+>>>>>>> 7f1689e1de62d456a18e9b508e8986d45f8428b5
   m_ActualView: {fileID: 14}
   m_Panes:
   - {fileID: 14}
@@ -224,7 +240,11 @@ MonoBehaviour:
   m_MinSize: {x: 200, y: 100}
   m_MaxSize: {x: 16192, y: 16192}
   vertical: 1
+<<<<<<< HEAD
   controlID: 57
+=======
+  controlID: 46
+>>>>>>> 7f1689e1de62d456a18e9b508e8986d45f8428b5
   draggingID: 0
 --- !u!114 &10
 MonoBehaviour:
@@ -250,7 +270,11 @@ MonoBehaviour:
   m_MinSize: {x: 200, y: 50}
   m_MaxSize: {x: 16192, y: 8096}
   vertical: 0
+<<<<<<< HEAD
   controlID: 58
+=======
+  controlID: 47
+>>>>>>> 7f1689e1de62d456a18e9b508e8986d45f8428b5
   draggingID: 0
 --- !u!114 &11
 MonoBehaviour:
@@ -343,9 +367,15 @@ MonoBehaviour:
     m_IsLocked: 0
   m_FolderTreeState:
     scrollPos: {x: 0, y: 0}
+<<<<<<< HEAD
     m_SelectedIDs: b4b50000
     m_LastClickedID: 46516
     m_ExpandedIDs: 0000000058b5000000ca9a3bffffff7f
+=======
+    m_SelectedIDs: c6b30000
+    m_LastClickedID: 46022
+    m_ExpandedIDs: 000000005eb3000000ca9a3bffffff7f
+>>>>>>> 7f1689e1de62d456a18e9b508e8986d45f8428b5
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -374,7 +404,11 @@ MonoBehaviour:
     scrollPos: {x: 0, y: 0}
     m_SelectedIDs: 
     m_LastClickedID: 0
+<<<<<<< HEAD
     m_ExpandedIDs: 0000000058b50000
+=======
+    m_ExpandedIDs: 000000005eb30000
+>>>>>>> 7f1689e1de62d456a18e9b508e8986d45f8428b5
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -400,8 +434,13 @@ MonoBehaviour:
       m_Icon: {fileID: 0}
       m_ResourceFile: 
   m_ListAreaState:
+<<<<<<< HEAD
     m_SelectedInstanceIDs: 
     m_LastClickedInstanceID: 0
+=======
+    m_SelectedInstanceIDs: a832ffff
+    m_LastClickedInstanceID: -52568
+>>>>>>> 7f1689e1de62d456a18e9b508e8986d45f8428b5
     m_HadKeyboardFocusLastEvent: 1
     m_ExpandedInstanceIDs: c6230000
     m_RenameOverlay:
@@ -520,9 +559,15 @@ MonoBehaviour:
   m_SceneHierarchy:
     m_TreeViewState:
       scrollPos: {x: 0, y: 0}
+<<<<<<< HEAD
       m_SelectedIDs: 
       m_LastClickedID: 0
       m_ExpandedIDs: dad8ffff6ef8ffffdaf8fffff8b100000ab20000
+=======
+      m_SelectedIDs: a0faffff
+      m_LastClickedID: -1376
+      m_ExpandedIDs: 7241ffffa0faffffa8faffff4aaf00005aaf0000
+>>>>>>> 7f1689e1de62d456a18e9b508e8986d45f8428b5
       m_RenameOverlay:
         m_UserAcceptedRename: 0
         m_Name: 
@@ -1112,9 +1157,15 @@ MonoBehaviour:
   m_AudioPlay: 0
   m_DebugDrawModesUseInteractiveLightBakingData: 0
   m_Position:
+<<<<<<< HEAD
     m_Target: {x: 0, y: 0, z: 0}
     speed: 2
     m_Value: {x: 0, y: 0, z: 0}
+=======
+    m_Target: {x: -35.976112, y: -3.8920488, z: 0.067557804}
+    speed: 2
+    m_Value: {x: -35.976112, y: -3.8920488, z: 0.067557804}
+>>>>>>> 7f1689e1de62d456a18e9b508e8986d45f8428b5
   m_RenderMode: 0
   m_CameraMode:
     drawMode: 0
@@ -1164,9 +1215,15 @@ MonoBehaviour:
     speed: 2
     m_Value: {x: 0, y: 0, z: 0, w: 1}
   m_Size:
+<<<<<<< HEAD
     m_Target: 10
     speed: 2
     m_Value: 10
+=======
+    m_Target: 3.244221
+    speed: 2
+    m_Value: 3.244221
+>>>>>>> 7f1689e1de62d456a18e9b508e8986d45f8428b5
   m_Ortho:
     m_Target: 1
     speed: 2
@@ -1236,7 +1293,7 @@ MonoBehaviour:
   m_SerializedViewNames: []
   m_SerializedViewValues: []
   m_PlayModeViewName: GameView
-  m_ShowGizmos: 0
+  m_ShowGizmos: 1
   m_TargetDisplay: 0
   m_ClearColor: {r: 0, g: 0, b: 0, a: 0}
   m_TargetSize: {x: 1920, y: 1080}
@@ -1246,7 +1303,7 @@ MonoBehaviour:
   m_EnterPlayModeBehavior: 0
   m_UseMipMap: 0
   m_VSyncEnabled: 0
-  m_Gizmos: 0
+  m_Gizmos: 1
   m_Stats: 0
   m_SelectedSizes: 03000000000000000000000000000000000000000000000000000000000000000000000000000000
   m_ZoomArea:

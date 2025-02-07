@@ -96,7 +96,7 @@ public class Pokladani : MonoBehaviour
         if (hit.collider != null){
             Debug.Log(hit.collider.gameObject);
             GameObject coll = hit.collider.gameObject;
-            if(!coll.CompareTag("zeme") && !coll.CompareTag("seminko"))
+            if(!coll.CompareTag("zeme") && !coll.CompareTag("seminko") && !coll.CompareTag("voda") && !coll.CompareTag("clovek") && !coll.CompareTag("krava") && !coll.CompareTag("ryba") && !coll.CompareTag("krtek") && !coll.CompareTag("ptak"))
                 return;
 
             Destroy(coll);

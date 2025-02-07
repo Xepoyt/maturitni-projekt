@@ -6,7 +6,7 @@ public class RybaNPC : NPCParentClass
     public override Vector2 ZpracujCil()
     {
         ////RaycastHit2D hit;
-        Vector2 bod = cil;
+        Vector2 bod = new Vector2(cil.x, cil.y - 6);
         
         /*
         //do{
@@ -22,7 +22,7 @@ public class RybaNPC : NPCParentClass
 
     public override void PohybKCili()
     {
-        Vector2 bod = Vector2.MoveTowards(transform.position, zpracovanyCil, rychlost * 50 * Time.deltaTime);
+        Vector2 bod = Vector2.MoveTowards(transform.position, zpracovanyCil, rychlost * Time.deltaTime);
         Collider2D hit = Physics2D.OverlapCircle(bod, 0.75f, nebezpeci);
         if(hit != null){
             Debug.Log("prekazka");
