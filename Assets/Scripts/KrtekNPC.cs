@@ -1,8 +1,10 @@
 using UnityEngine;
+using UnityEditor.Animations;
 
 public class KrtekNPC : NPCParentClass
 {
-    public Sprite[] sprites;
+    ////public Sprite[] sprites;
+    public AnimatorController[] animators;
     public LayerMask zeme;
     public override Vector2 ZpracujCil()
     {
@@ -18,7 +20,8 @@ public class KrtekNPC : NPCParentClass
 
     public override void NastavSprite()
     {
-        gameObject.GetComponent<SpriteRenderer>().sprite = sprites[Random.Range(0, sprites.Length)]; //nastaveni random spritu z pole v inspectoru
+        ////gameObject.GetComponent<SpriteRenderer>().sprite = sprites[Random.Range(0, sprites.Length)]; //nastaveni random spritu z pole v inspectoru
+        gameObject.GetComponent<Animator>().runtimeAnimatorController = animators[Random.Range(0, animators.Length)]; //nastaveni random animatoru z pole v inspectoru
     }
 
     public override void PohybKCili()

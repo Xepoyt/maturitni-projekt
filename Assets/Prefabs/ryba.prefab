@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 2210894472965509367}
   - component: {fileID: 8508584538952817566}
   - component: {fileID: 5518981521530332125}
+  - component: {fileID: 6330919853983081716}
   m_Layer: 8
   m_Name: ryba
   m_TagString: ryba
@@ -79,7 +80,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: 85890e91dbb2360438a806d2a9b740a5, type: 3}
+  m_Sprite: {fileID: -8545009117147553650, guid: 85890e91dbb2360438a806d2a9b740a5, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -164,3 +165,25 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   drzeno: 0
   kamera: {fileID: 0}
+--- !u!95 &6330919853983081716
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6028636135287391731}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: e8a229a67bdfe85449a7adfd96d46f25, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0

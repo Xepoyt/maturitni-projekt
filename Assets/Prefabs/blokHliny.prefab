@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 644730173590255830}
   - component: {fileID: 6519948055992092891}
   - component: {fileID: 7769557603358479069}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Square
   m_TagString: zeme
   m_Icon: {fileID: 0}
@@ -190,7 +190,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2190098574314558239}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: blokHliny
   m_TagString: zeme
   m_Icon: {fileID: 0}

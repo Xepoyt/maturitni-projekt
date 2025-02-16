@@ -1,8 +1,10 @@
+using UnityEditor.Animations;
 using UnityEngine;
 
 public class SuchozemecNPC : NPCParentClass
 {
-    public Sprite[] sprites;
+    ////public Sprite[] sprites;
+    public AnimatorController[] animators;
     public float maxVyskaSchodu = 1;
     public float minDelkaSchodu = 0.2f;
     public float delkaTvora = 1;
@@ -15,7 +17,8 @@ public class SuchozemecNPC : NPCParentClass
 
     public override void NastavSprite()
     {
-        gameObject.GetComponent<SpriteRenderer>().sprite = sprites[Random.Range(0, sprites.Length)]; //nastaveni random spritu z pole v inspectoru
+        ////gameObject.GetComponent<SpriteRenderer>().sprite = sprites[Random.Range(0, sprites.Length)]; //nastaveni random spritu z pole v inspectoru
+        gameObject.GetComponent<Animator>().runtimeAnimatorController = animators[Random.Range(0, animators.Length)]; //nastaveni random animatoru z pole v inspectoru
     }
 
     public override void PohybKCili()

@@ -130,7 +130,7 @@ ScriptedImporter:
     customData: 
     rect:
       serializedVersion: 2
-      x: 4
+      x: 78
       y: 4
       width: 28
       height: 22
@@ -142,7 +142,91 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
+    uvTransform: {x: 78, y: 4}
+  - name: ovce_Frame_1
+    originalName: 
+    pivot: {x: 0.46428573, y: -0.045454547}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 34
+      width: 28
+      height: 22
+    spriteID: bfbafdcf1b0fc0144acad097f10dc0b1
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 34}
+  - name: ovce_Frame_2
+    originalName: 
+    pivot: {x: 0.4827586, y: -0.045454547}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 4
+      width: 29
+      height: 22
+    spriteID: 90f3165faee9dff4489fa8639b579e75
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
     uvTransform: {x: 4, y: 4}
+  - name: ovce_Frame_3
+    originalName: 
+    pivot: {x: 0.46428573, y: -0.045454547}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 40
+      y: 34
+      width: 28
+      height: 22
+    spriteID: 7ad2f80c7629ec1449ecfb4e1111a285
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 40, y: 34}
+  - name: ovce_Frame_4
+    originalName: 
+    pivot: {x: 0.4827586, y: -0.045454547}
+    alignment: 9
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 41
+      y: 4
+      width: 29
+      height: 22
+    spriteID: 8114195a2c8da3a4eab451311c4cb5b6
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 41, y: 4}
   spriteSheetImportData: []
   asepriteLayers:
   - layerIndex: 0
@@ -152,7 +236,7 @@ ScriptedImporter:
     layerType: 0
     blendMode: 0
     cells:
-    - name: ovce
+    - name: ovce_Frame_0
       frameIndex: 0
       additiveSortOrder: 0
       cellRect:
@@ -161,6 +245,42 @@ ScriptedImporter:
         width: 28
         height: 22
       spriteId: 65f6d05fa4e056544a4620c1f00c8aed
+    - name: ovce_Frame_1
+      frameIndex: 1
+      additiveSortOrder: 0
+      cellRect:
+        x: 3
+        y: 1
+        width: 28
+        height: 22
+      spriteId: bfbafdcf1b0fc0144acad097f10dc0b1
+    - name: ovce_Frame_2
+      frameIndex: 2
+      additiveSortOrder: 0
+      cellRect:
+        x: 2
+        y: 1
+        width: 29
+        height: 22
+      spriteId: 90f3165faee9dff4489fa8639b579e75
+    - name: ovce_Frame_3
+      frameIndex: 3
+      additiveSortOrder: 0
+      cellRect:
+        x: 3
+        y: 1
+        width: 28
+        height: 22
+      spriteId: 7ad2f80c7629ec1449ecfb4e1111a285
+    - name: ovce_Frame_4
+      frameIndex: 4
+      additiveSortOrder: 0
+      cellRect:
+        x: 2
+        y: 1
+        width: 29
+        height: 22
+      spriteId: 8114195a2c8da3a4eab451311c4cb5b6
     linkedCells: []
     parentIndex: -1
   platformSettings:

@@ -76,7 +76,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_Sprite: {fileID: -5959836942554534582, guid: 7221be0f9aa5b6e4383c313b959d9f8e, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -100,7 +100,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 37f63cde3d708ec47a12c726f3b6fadb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  pokladani: {fileID: 0}
+  kamera: {fileID: 0}
+  transformy: {fileID: 0}
+  sliderCasu: {fileID: 0}
   herniObdobi: 0
   casVylihnuti: 2
   rybaPrefab: {fileID: 6028636135287391731, guid: df1c4a85d66a9504d83c9ffe8dbb4f72, type: 3}
