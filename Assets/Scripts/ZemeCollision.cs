@@ -75,6 +75,7 @@ public class ZemeCollision : MonoBehaviour
             Debug.DrawLine(rayPosL, newpos, Color.green);
 
             if (rayCollL.collider != null && rayCollL.collider.gameObject.tag == "zeme"){
+                //! hází errory, dát do catche
                 if(!rayCollL.collider.gameObject.GetComponent<ZemeCollision>().onGround)
                     return;
 

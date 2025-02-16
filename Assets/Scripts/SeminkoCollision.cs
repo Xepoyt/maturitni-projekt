@@ -2,6 +2,13 @@ using UnityEngine;
 
 public class SeminkoCollision : MonoBehaviour
 {
+    public GameObject kamera;
+    public GameObject transformy;
+    public GameObject sliderCasu;
+    public int herniObdobi;
+    public GameObject stromPrefab;
+    public GameObject chaluhaPrefab;
+
     public Sprite[] sprites;
     public float odStrany = 0.1f;
     public bool roste = false;
@@ -12,6 +19,13 @@ public class SeminkoCollision : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        kamera = GameObject.Find("Main Camera");
+        sliderCasu = kamera.GetComponent<Pokladani>().sliderCasu;
+        transformy = kamera.GetComponent<Pokladani>().transformy;
+        herniObdobi = kamera.GetComponent<Pokladani>().herniObdobi;
+        stromPrefab = kamera.GetComponent<Pokladani>().stromPrefab;
+        chaluhaPrefab = kamera.GetComponent<Pokladani>().chaluhaPrefab;
+
         gameObject.GetComponent<SpriteRenderer>().sprite = sprites[Random.Range(0, sprites.Length)]; //nastaveni random spritu z pole v inspectoru
     }
 
@@ -99,7 +113,7 @@ public class SeminkoCollision : MonoBehaviour
         if(podVodou.collider != null){
             RaycastHit2D hloubka = Physics2D.Raycast(new Vector2(transform.position.x - transform.localScale.x / 2, transform.position.y + 1.58f), Vector2.right, transform.localScale.x, voda);
             if(hloubka.collider != null){
-                Instantiate(GameObject.Find("Main Camera").GetComponent<Pokladani>().chaluhaPrefab, new Vector3(transform.position.x, transform.position.y + 0.58f, transform.position.z), Quaternion.identity);
+                Instantiate(chaluhaPrefab, new Vector3(transform.position.x, transform.position.y + 0.58f, transform.position.z), Quaternion.identity, transformy.transform.GetChild(herniObdobi).transform);
             }
             else{ //voda neni dost hluboka aby se vesla chaluha
                 Destroy(gameObject);
@@ -107,7 +121,7 @@ public class SeminkoCollision : MonoBehaviour
         }
 
         //v - pokud neni
-        else Instantiate(GameObject.Find("Main Camera").GetComponent<Pokladani>().stromPrefab, new Vector3(transform.position.x, transform.position.y + 1.58f, transform.position.z), Quaternion.identity);
+        else Instantiate(stromPrefab, new Vector3(transform.position.x, transform.position.y + 1.58f, transform.position.z), Quaternion.identity, transformy.transform.GetChild(herniObdobi).transform);
         
         Destroy(gameObject);
     }

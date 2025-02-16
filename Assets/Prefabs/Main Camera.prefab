@@ -75,7 +75,7 @@ Camera:
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
-    m_Bits: 55
+    m_Bits: 8055
   m_RenderingPath: -1
   m_TargetTexture: {fileID: 0}
   m_TargetDisplay: 0
@@ -155,6 +155,8 @@ MonoBehaviour:
   okrajP: 61
   vlevo: 0
   vpravo: 0
+  effectCamera: {fileID: 0}
+  meshZkamery: {fileID: 0}
 --- !u!114 &7965810402997904794
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -167,11 +169,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 899aef2353f413c4795e61004f49ab56, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  transformy: {fileID: 0}
+  sliderCasu: {fileID: 0}
+  herniObdobi: 0
   menu: {fileID: 0}
   zemePrefab: {fileID: 3922956662227690500, guid: d84bcec11a25d9a4fa984f0df2f702a3, type: 3}
   seminkoPrefab: {fileID: 7325283776887468608, guid: f1eed52bcd5dca340b5bebcacfef07a8, type: 3}
   clovekPrefab: {fileID: 7717785998548564793, guid: a7e9f5411546a1747b9e2aeb418e5538, type: 3}
   stromPrefab: {fileID: 6778459909044892302, guid: 6b963693ce48cf44eb09d2eda0c3e621, type: 3}
   chaluhaPrefab: {fileID: 9144048523078501370, guid: 52cec683652963749bae676ae084ced3, type: 3}
+  vodaPrefab: {fileID: 0}
+  vajickoPrefab: {fileID: 0}
+  vajickoVObjektuPrefab: {fileID: 0}
   timeout: 0.05
   grabbing: 0
