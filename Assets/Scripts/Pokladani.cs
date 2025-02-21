@@ -31,6 +31,8 @@ public class Pokladani : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (EventSystem.current.IsPointerOverGameObject())
+            return;
         if (Input.GetKey(KeyCode.Mouse0))
         {
             herniObdobi = sliderCasu.GetComponent<SliderCasu>().casStartu;
