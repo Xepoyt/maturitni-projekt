@@ -1,9 +1,11 @@
 using UnityEngine;
+using UnityEditor.Animations;
 
 public class PtakNPC : NPCParentClass
 {
     
-    public Sprite[] sprites;
+    ////public Sprite[] sprites;
+    public AnimatorController[] animators;
     public override Vector2 ZpracujCil()
     {
         ////RaycastHit2D hit;
@@ -42,6 +44,7 @@ public class PtakNPC : NPCParentClass
 
     public override void NastavSprite()
     {
-        gameObject.GetComponent<SpriteRenderer>().sprite = sprites[Random.Range(0, sprites.Length)]; //nastaveni random spritu z pole v inspectoru
+        ////gameObject.GetComponent<SpriteRenderer>().sprite = sprites[Random.Range(0, sprites.Length)]; //nastaveni random spritu z pole v inspectoru
+        gameObject.GetComponent<Animator>().runtimeAnimatorController = animators[Random.Range(0, animators.Length)]; //nastaveni random animatoru z pole v inspectoru
     }
 }
