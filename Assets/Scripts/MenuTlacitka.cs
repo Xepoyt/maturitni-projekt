@@ -4,25 +4,15 @@ using UnityEngine.UI;
 
 public class MenuTlacitka : MonoBehaviour
 {
-    void Start()
-    {
-        
-    }
-
-    void Update()
-    {
-        
-    }
-
-    public void hratZmacknuto(){
+    public void HratZmacknuto(){
         SceneManager.LoadScene(1);
     }
 
-    public void domuZmacknuto(){
+    public void DomuZmacknuto(){
         SceneManager.LoadScene(0);
     }
 
-    public void konecZmacknuto(){
+    public void KonecZmacknuto(){
         Application.Quit();
     }
 }

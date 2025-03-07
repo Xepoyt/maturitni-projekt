@@ -24,7 +24,7 @@ public class SliderCasu : MonoBehaviour
                 Debug.Log("zmena casu - soucasnost"); 
                 break;
         }
-        ovladacCasu.GetComponent<CestovaniCasem>().presun(casStartu, casCile);
+        ovladacCasu.GetComponent<CestovaniCasem>().Presun(casStartu, casCile);
         casStartu = casCile;
     }
 }
