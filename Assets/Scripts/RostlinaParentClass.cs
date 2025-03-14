@@ -10,10 +10,8 @@ public class RostlinaParentClass : MonoBehaviour
     {
         RaycastHit2D sirka = Physics2D.Raycast(new Vector2(transform.position.x - transform.localScale.x / 2, transform.position.y - transform.localScale.y * 0.5f - 0.25f), Vector2.right, transform.localScale.x);
         RaycastHit2D stred = Physics2D.Raycast(new Vector2(transform.position.x, transform.position.y - transform.localScale.y * 0.5f - 0.25f), Vector2.zero);
-        ////Debug.DrawLine(new Vector2(transform.position.x - transform.localScale.x / 2, transform.position.y - transform.localScale.y * 0.5f - 0.25f), new Vector2(transform.position.x + transform.localScale.x / 2, transform.position.y - transform.localScale.y * 0.5f - 0.25f), Color.red);
         if(sirka.collider != null && stred.collider == null){
             if(sirka.collider.gameObject.CompareTag("zeme")){ //rostlina se nevejde
-                Debug.Log("uhhuhhuh je to moc velky😩😩😩😩😩");
                 Destroy(gameObject);
             }
         }
@@ -24,9 +22,8 @@ public class RostlinaParentClass : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        ////Debug.DrawLine(new Vector2(transform.position.x - transform.localScale.x / 2, transform.position.y - transform.localScale.y * 0.5f - 0.25f), new Vector2(transform.position.x + transform.localScale.x / 2, transform.position.y - transform.localScale.y * 0.5f - 0.25f), Color.red);
-        ////Debug.DrawLine(new Vector2(transform.position.x - transform.localScale.x / 2, transform.position.y + transform.localScale.y * 0.51f), new Vector2(transform.position.x + transform.localScale.x / 2, transform.position.y + transform.localScale.y * 0.51f), Color.red);
-        if(gameObject.GetComponent<Grabbable>().drzeno) return;
+        //TODO: vypnout kolize
+        if(gameObject.GetComponent<Grabbable>().drzeno) return; //zabrání přijmutí OnColiisionEnter
     }
 
     public void NastavSprite(){
@@ -35,6 +32,14 @@ public class RostlinaParentClass : MonoBehaviour
     public virtual bool KontrolaZdaZasypan(){
         RaycastHit2D hit = Physics2D.Raycast(new Vector2(transform.position.x - transform.localScale.x / 2, transform.position.y + transform.localScale.y * 0.51f), Vector2.right, transform.localScale.x, nebezpeci);
         return hit.collider == null;
+    }
+
+    public bool KontrolaZdaNaHline(){
+        RaycastHit2D hit = Physics2D.Raycast(new Vector2(transform.position.x - transform.localScale.x / 2, transform.position.y - transform.localScale.y * 0.5f - 0.25f), Vector2.right, transform.localScale.x);
+        if(hit.collider != null){
+            return hit.collider.gameObject.CompareTag("zeme");
+        }
+        return false;
     }
 
     void OnCollisionEnter2D(Collision2D collision){
@@ -49,12 +54,5 @@ public class RostlinaParentClass : MonoBehaviour
             Debug.Log("nejsem na hline :(");
             Destroy(gameObject);
         }        
-    }
-    public bool KontrolaZdaNaHline(){
-        RaycastHit2D hit = Physics2D.Raycast(new Vector2(transform.position.x - transform.localScale.x / 2, transform.position.y - transform.localScale.y * 0.5f - 0.25f), Vector2.right, transform.localScale.x);
-        if(hit.collider != null){
-            return hit.collider.gameObject.CompareTag("zeme");
-        }
-        return false;
     }
 }

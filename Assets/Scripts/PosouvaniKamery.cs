@@ -11,29 +11,9 @@ public class PosouvaniKamery : MonoBehaviour
     public GameObject effectCamera;
     public GameObject meshZkamery;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
     void Update()
     {
-        /*if(transform.position.x > okrajL && transform.position.x < okrajP)
-        {
-            if(Input.mousePosition.x < Screen.width / 5f && Input.mousePosition.x > 0 && Input.mousePosition.y > 0 && Input.mousePosition.y < Screen.height)
-            {
-                //transform.position += Vector3.left * maxRychlost * Time.deltaTime;
-                transform.position += Mathf.Pow(Input.mousePosition.x - Screen.width / 5f, 2) * Vector3.left * Time.deltaTime / 1475f; // kvadratická funkce - max 100, min 0
-            }
-            else if(Input.mousePosition.x > Screen.width * 4 / 5f && Input.mousePosition.x < Screen.width && Input.mousePosition.y > 0 && Input.mousePosition.y < Screen.height)
-            {
-                //transform.position += Vector3.right * maxRychlost * Time.deltaTime;
-                transform.position += Mathf.Pow(Input.mousePosition.x - (Screen.width * 4 / 5f), 2) * Vector3.right * Time.deltaTime / 1475f; // kvadratická funkce - max 100, min 0
-            }
-        }*/
-        Posun();        
+        Posun();   
     }
 
     public void Posun(){
@@ -41,13 +21,16 @@ public class PosouvaniKamery : MonoBehaviour
             return;
         }
 
-        
+        //kamera se posouvá rychleji, čím blíže je kurzor okraji obrazovky
+
+        //levá strana
         if((transform.position.x > okrajL || vpravo) && Input.mousePosition.x < Screen.width / 5f && Input.mousePosition.x > 0 && Input.mousePosition.y > 0 && Input.mousePosition.y < Screen.height){
             transform.position += Mathf.Pow(Input.mousePosition.x - Screen.width / 5f, 2) * Vector3.left * Time.deltaTime / 1475f; // kvadratická funkce - max 100, min 0
             effectCamera.transform.position += Mathf.Pow(Input.mousePosition.x - Screen.width / 5f, 2) * Vector3.left * Time.deltaTime / 1475f;
             meshZkamery.transform.position += Mathf.Pow(Input.mousePosition.x - Screen.width / 5f, 2) * Vector3.left * Time.deltaTime / 1475f;
             vpravo = false;
         }
+        //pravá strana
         else if((transform.position.x < okrajP || vlevo) && Input.mousePosition.x > Screen.width * 4 / 5f && Input.mousePosition.x < Screen.width && Input.mousePosition.y > 0 && Input.mousePosition.y < Screen.height){
             transform.position += Mathf.Pow(Input.mousePosition.x - (Screen.width * 4 / 5f), 2) * Vector3.right * Time.deltaTime / 1475f; // kvadratická funkce - max 100, min 0
             effectCamera.transform.position += Mathf.Pow(Input.mousePosition.x - (Screen.width * 4 / 5f), 2) * Vector3.right * Time.deltaTime / 1475f;
