@@ -78,17 +78,18 @@ public class Pokladani : MonoBehaviour
     }
 
     void tvor(){
+        if(grabbing)
+            return;
         Vector2 pos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
         RaycastHit2D hit = Physics2D.Raycast(pos, Vector2.zero);
         if (hit.collider != null){
             GameObject coll = hit.collider.gameObject;
             if(!coll.CompareTag("zeme") && !coll.CompareTag("voda"))
                 return;
-
+                
             Instantiate(vajickoVObjektuPrefab, new Vector2(pos.x, pos.y), Quaternion.identity, transformy.transform.GetChild(herniObdobi).transform);
             return;
         }
-
         Instantiate(vajickoPrefab, new Vector2(pos.x, pos.y), Quaternion.identity, transformy.transform.GetChild(herniObdobi).transform);
     }
 

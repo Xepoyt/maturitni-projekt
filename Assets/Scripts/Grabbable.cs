@@ -4,6 +4,8 @@ using UnityEngine.EventSystems;
 public class Grabbable : MonoBehaviour
 {
     public bool drzeno = false;
+    public bool tedChyceno = false;
+    public bool tedPusteno = false;
     public GameObject kamera;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -15,10 +17,15 @@ public class Grabbable : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if(tedChyceno) tedChyceno = false;
+        if(tedPusteno) tedPusteno = false;
+
         if(MouseOverObject() && Input.GetMouseButtonDown(0)){
             drzeno = true;
             kamera.GetComponent<Pokladani>().grabbing = true;
             Debug.Log("čap - " + gameObject);
+
+            tedChyceno = true;
         }
 
         if(drzeno){
@@ -27,7 +34,16 @@ public class Grabbable : MonoBehaviour
             if(Input.GetMouseButtonUp(0)){
                 drzeno = false;
                 kamera.GetComponent<Pokladani>().grabbing = false;
+
+                tedPusteno = true;
             }
+        }
+
+        if(tedChyceno){
+            gameObject.GetComponent<Collider2D>().enabled = false;
+        }
+        if(tedPusteno){
+            gameObject.GetComponent<Collider2D>().enabled = true;
         }
     }
     

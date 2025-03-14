@@ -10,10 +10,8 @@ public class RostlinaParentClass : MonoBehaviour
     {
         RaycastHit2D sirka = Physics2D.Raycast(new Vector2(transform.position.x - transform.localScale.x / 2, transform.position.y - transform.localScale.y * 0.5f - 0.25f), Vector2.right, transform.localScale.x);
         RaycastHit2D stred = Physics2D.Raycast(new Vector2(transform.position.x, transform.position.y - transform.localScale.y * 0.5f - 0.25f), Vector2.zero);
-        ////Debug.DrawLine(new Vector2(transform.position.x - transform.localScale.x / 2, transform.position.y - transform.localScale.y * 0.5f - 0.25f), new Vector2(transform.position.x + transform.localScale.x / 2, transform.position.y - transform.localScale.y * 0.5f - 0.25f), Color.red);
         if(sirka.collider != null && stred.collider == null){
             if(sirka.collider.gameObject.CompareTag("zeme")){ //rostlina se nevejde
-                Debug.Log("uhhuhhuh je to moc velky😩😩😩😩😩");
                 Destroy(gameObject);
             }
         }
@@ -24,9 +22,7 @@ public class RostlinaParentClass : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        ////Debug.DrawLine(new Vector2(transform.position.x - transform.localScale.x / 2, transform.position.y - transform.localScale.y * 0.5f - 0.25f), new Vector2(transform.position.x + transform.localScale.x / 2, transform.position.y - transform.localScale.y * 0.5f - 0.25f), Color.red);
-        ////Debug.DrawLine(new Vector2(transform.position.x - transform.localScale.x / 2, transform.position.y + transform.localScale.y * 0.51f), new Vector2(transform.position.x + transform.localScale.x / 2, transform.position.y + transform.localScale.y * 0.51f), Color.red);
-        if(gameObject.GetComponent<Grabbable>().drzeno) return;
+        
     }
 
     public void NastavSprite(){
@@ -41,12 +37,10 @@ public class RostlinaParentClass : MonoBehaviour
         if(gameObject.GetComponent<Grabbable>().drzeno) return;
 
         if(!KontrolaZdaZasypan()){
-            Debug.Log("lavina pico");
             Destroy(gameObject);
         }
         
         if(!KontrolaZdaNaHline()){
-            Debug.Log("nejsem na hline :(");
             Destroy(gameObject);
         }        
     }
