@@ -22,8 +22,7 @@ public class RostlinaParentClass : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        //TODO: vypnout kolize
-        if(gameObject.GetComponent<Grabbable>().drzeno) return; //zabrání přijmutí OnColiisionEnter
+        
     }
 
     public void NastavSprite(){
@@ -46,12 +45,10 @@ public class RostlinaParentClass : MonoBehaviour
         if(gameObject.GetComponent<Grabbable>().drzeno) return;
 
         if(!KontrolaZdaZasypan()){
-            Debug.Log("lavina pico");
             Destroy(gameObject);
         }
         
         if(!KontrolaZdaNaHline()){
-            Debug.Log("nejsem na hline :(");
             Destroy(gameObject);
         }        
     }
