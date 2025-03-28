@@ -72,7 +72,7 @@ public class Pokladani : MonoBehaviour
         Instantiate(vodaPrefab, new Vector2(pos.x, pos.y), Quaternion.identity, transformy.transform.GetChild(herniObdobi).transform);
     }
 
-    void tvor(){
+    void Tvor(){
         if(grabbing)
             return;
         Vector2 pos = Camera.main.ScreenToWorldPoint(Input.mousePosition);

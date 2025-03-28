@@ -36,9 +36,7 @@ public class SeminkoCollision : MonoBehaviour
         Kontrola();
 
         //po 10s od zasazeni znicit seminko, spawnout strom
-        //TODO: seminko pod vodou -> ?chaluha?
         if(transform.hasChanged && !roste){
-            Debug.Log("rostu");
             roste = true;
             Invoke("Rust", 10);
         }

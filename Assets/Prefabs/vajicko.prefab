@@ -175,6 +175,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: de9a74bfa1a44c044b9994bbbcf57367, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  casVylihnuti: 2
+  kamera: {fileID: 0}
+  transformy: {fileID: 0}
+  sliderCasu: {fileID: 0}
+  herniObdobi: 0
+  casVylihnuti: 10
   kravaPrefab: {fileID: 6474681987083232076, guid: 3ccec3177b1b7ab43972eb9d40bdbdd4, type: 3}
   ptakPrefab: {fileID: 1535742813666317579, guid: 4868b9d49dddcc643826ecc7b84ebbb2, type: 3}

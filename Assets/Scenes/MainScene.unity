@@ -207,7 +207,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 825390519}
         m_TargetAssemblyTypeName: MenuTlacitka, Assembly-CSharp
-        m_MethodName: domuZmacknuto
+        m_MethodName: DomuZmacknuto
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -915,9 +915,17 @@ PrefabInstance:
       propertyPath: m_LocalPosition.x
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 533323055271676741, guid: 90c8f9c2db49b0a40b3388c0763255e4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: Klik
+      objectReference: {fileID: 0}
     - target: {fileID: 912816557847577103, guid: 90c8f9c2db49b0a40b3388c0763255e4, type: 3}
       propertyPath: m_IsActive
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2178218497609136032, guid: 90c8f9c2db49b0a40b3388c0763255e4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: Klik
       objectReference: {fileID: 0}
     - target: {fileID: 2235115527369170162, guid: 90c8f9c2db49b0a40b3388c0763255e4, type: 3}
       propertyPath: m_Type
@@ -946,6 +954,46 @@ PrefabInstance:
     - target: {fileID: 2235115527369170162, guid: 90c8f9c2db49b0a40b3388c0763255e4, type: 3}
       propertyPath: m_PreserveAspect
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2317693221626223140, guid: 90c8f9c2db49b0a40b3388c0763255e4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2317693221626223140, guid: 90c8f9c2db49b0a40b3388c0763255e4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2317693221626223140, guid: 90c8f9c2db49b0a40b3388c0763255e4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 825390518}
+    - target: {fileID: 2317693221626223140, guid: 90c8f9c2db49b0a40b3388c0763255e4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2317693221626223140, guid: 90c8f9c2db49b0a40b3388c0763255e4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: Klik
+      objectReference: {fileID: 0}
+    - target: {fileID: 2317693221626223140, guid: 90c8f9c2db49b0a40b3388c0763255e4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
+      value: Klik
+      objectReference: {fileID: 0}
+    - target: {fileID: 2317693221626223140, guid: 90c8f9c2db49b0a40b3388c0763255e4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
+      value: Menu, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 2317693221626223140, guid: 90c8f9c2db49b0a40b3388c0763255e4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_IntArgument
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2317693221626223140, guid: 90c8f9c2db49b0a40b3388c0763255e4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 2408441424754561141, guid: 90c8f9c2db49b0a40b3388c0763255e4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: Klik
       objectReference: {fileID: 0}
     - target: {fileID: 2473153639445946875, guid: 90c8f9c2db49b0a40b3388c0763255e4, type: 3}
       propertyPath: m_Type
@@ -1119,6 +1167,10 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 6422744069848746687, guid: 90c8f9c2db49b0a40b3388c0763255e4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: Klik
+      objectReference: {fileID: 0}
     - target: {fileID: 6462761522614184386, guid: 90c8f9c2db49b0a40b3388c0763255e4, type: 3}
       propertyPath: m_text
       value: Cestovat
@@ -1146,6 +1198,38 @@ PrefabInstance:
     - target: {fileID: 6573336257706282349, guid: 90c8f9c2db49b0a40b3388c0763255e4, type: 3}
       propertyPath: m_Color.r
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7136359904722088186, guid: 90c8f9c2db49b0a40b3388c0763255e4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7136359904722088186, guid: 90c8f9c2db49b0a40b3388c0763255e4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 7136359904722088186, guid: 90c8f9c2db49b0a40b3388c0763255e4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 825390518}
+    - target: {fileID: 7136359904722088186, guid: 90c8f9c2db49b0a40b3388c0763255e4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7136359904722088186, guid: 90c8f9c2db49b0a40b3388c0763255e4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: Klik
+      objectReference: {fileID: 0}
+    - target: {fileID: 7136359904722088186, guid: 90c8f9c2db49b0a40b3388c0763255e4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
+      value: Klik
+      objectReference: {fileID: 0}
+    - target: {fileID: 7136359904722088186, guid: 90c8f9c2db49b0a40b3388c0763255e4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
+      value: Menu, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 7136359904722088186, guid: 90c8f9c2db49b0a40b3388c0763255e4, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 7555726859782328651, guid: 90c8f9c2db49b0a40b3388c0763255e4, type: 3}
       propertyPath: m_IsActive

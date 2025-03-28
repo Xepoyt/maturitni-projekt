@@ -103,5 +103,12 @@ public class ZemeCollision : MonoBehaviour
         else{
             onGround = false;
         }
+
+        if(onGround){ //pokud je země na zemi, změní se na statickou
+            gameObject.GetComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Static;
+        }
+        else{
+            gameObject.GetComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Dynamic;
+        }
     }
 }

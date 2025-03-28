@@ -6,35 +6,27 @@ public class VajickoVObjektu : MonoBehaviour
     public GameObject transformy;
     public GameObject sliderCasu;
     public int herniObdobi;
-
     public int casVylihnuti = 2;
     public GameObject rybaPrefab;
     public GameObject krtekPrefab;
 
-    //Pro rybu a krtka je tahle třída
-
     void Start()
     {
+        //najde a naplní všechny potřebné atributy
         kamera = GameObject.Find("Main Camera");
         sliderCasu = kamera.GetComponent<Pokladani>().sliderCasu;
         transformy = kamera.GetComponent<Pokladani>().transformy;
         herniObdobi = kamera.GetComponent<Pokladani>().herniObdobi;
+        //spouští metodu Vylihnout
         Invoke("Vylihnout", casVylihnuti);
-    }
-
-    void Update()
-    {
-        
     }
 
     void Vylihnout(){
         herniObdobi = sliderCasu.GetComponent<SliderCasu>().casStartu;
-        Debug.Log("vyhlihnuti");
-        if(KontrolaZdaVeVode())
+        if(KontrolaZdaVeVode()) //pokud je vajíčko ve vodě, vylíhne se ryba
             Instantiate(rybaPrefab, new Vector2(transform.position.x, transform.position.y), Quaternion.identity, transformy.transform.GetChild(herniObdobi).transform);
-        else if(KontrolaZdaVZemi()){
+        else if(KontrolaZdaVZemi()){ //pokud je vajíčko v zemi, vylíhne se krtek
             Instantiate(krtekPrefab, new Vector2(transform.position.x, transform.position.y), Quaternion.identity, transformy.transform.GetChild(herniObdobi).transform);
-            // krtci se spawnujou, ale umíraj
         }
         Destroy(gameObject);
     }
