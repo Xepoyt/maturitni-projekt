@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.Collections;
 using UnityEngine.EventSystems;
+using UnityEngine.Audio;
 
 public class Pokladani : MonoBehaviour
 {
@@ -19,6 +20,7 @@ public class Pokladani : MonoBehaviour
     private float time;
     public float timeout = 0.3f;
     public bool grabbing = false;
+    public AudioResource vymazat;
 
     private void Start()
     {
@@ -98,6 +100,9 @@ public class Pokladani : MonoBehaviour
                 return;
 
             Destroy(coll);
+
+            gameObject.GetComponent<AudioSource>().resource = vymazat;
+            gameObject.GetComponent<AudioSource>().Play();
         }
     }
 

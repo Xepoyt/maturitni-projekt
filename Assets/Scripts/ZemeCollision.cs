@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections;
+using UnityEngine.Audio;
 
 public class ZemeCollision : MonoBehaviour
 {
@@ -11,6 +12,7 @@ public class ZemeCollision : MonoBehaviour
     public float velikostVektoruStrany = 1;
     private Vector3 size2;
     private Vector3 pos2;
+    public AudioResource HlinaSound;
 
     void Start(){
         size = transform.localScale;
@@ -18,6 +20,9 @@ public class ZemeCollision : MonoBehaviour
         onGround = false;
         size2 = new Vector3(0, 0, 0);
         pos2 = new Vector3(0, 0, 0);
+
+        gameObject.GetComponent<AudioSource>().resource = HlinaSound;
+        gameObject.GetComponent<AudioSource>().Play();
     }
 
     void Update(){
