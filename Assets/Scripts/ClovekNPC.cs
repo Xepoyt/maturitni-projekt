@@ -9,13 +9,6 @@ public class ClovekNPC : SuchozemecNPC
     public Sprite[] spritesStoletiPary;
     public Sprite[] spritesSoucasnost;
     public GameObject sliderCasu;
-    public AudioResource clovekSound;
-
-    void Start()
-    {
-        gameObject.GetComponent<AudioSource>().resource = clovekSound;
-        gameObject.GetComponent<AudioSource>().Play();
-    }
 
     public override void NastavSprite(){
         sliderCasu = GameObject.Find("Slider"); //naplnění proměnné sliderCasu

@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Audio;
 
 public abstract class NPCParentClass : MonoBehaviour
 {
@@ -9,6 +10,9 @@ public abstract class NPCParentClass : MonoBehaviour
     public bool prekazka = false;
     public int velikost = 1;
     public LayerMask nebezpeci;
+    public AudioResource zvuk;
+    public float zvukTime = 0;
+    public float zvukTimeout;
 
     void Start()
     {
@@ -34,6 +38,15 @@ public abstract class NPCParentClass : MonoBehaviour
         }
 
         Otaceni();
+
+        //Pokud je zvukTime > zvukTimeout, přehraje se zvuk, jinak se přidává deltaTime
+        if(zvukTime < zvukTimeout){
+            zvukTime += Time.deltaTime;
+        }else{
+            PrehrajZvuk();
+            NastavZvukTimeout();
+            zvukTime = 0;
+        }
     }
 
     public Vector2 VybratCil(){
@@ -60,4 +73,13 @@ public abstract class NPCParentClass : MonoBehaviour
         return hit == null;
     }
     public abstract void NastavSprite();
+
+    public virtual void PrehrajZvuk(){
+        gameObject.GetComponent<AudioSource>().resource = zvuk;
+        gameObject.GetComponent<AudioSource>().Play();
+    }
+
+    public virtual void NastavZvukTimeout(){
+        zvukTimeout = Random.Range(500, 2000) / 100.0f;
+    }
 }

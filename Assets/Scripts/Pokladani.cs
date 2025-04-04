@@ -20,7 +20,12 @@ public class Pokladani : MonoBehaviour
     private float time;
     public float timeout = 0.3f;
     public bool grabbing = false;
-    public AudioResource vymazat;
+    public AudioResource vymazatSound;
+    public AudioResource hlinaSound;
+    public AudioResource vodaSound;
+    public AudioResource seminkoSound;
+    public AudioResource spawnNPC;
+    public AudioResource clovekSound;
 
     private void Start()
     {
@@ -65,6 +70,9 @@ public class Pokladani : MonoBehaviour
             return;
         Vector2 pos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
         Instantiate(seminkoPrefab, new Vector2(pos.x, pos.y), Quaternion.identity, transformy.transform.GetChild(herniObdobi).transform);
+
+        gameObject.GetComponent<AudioSource>().resource = seminkoSound;
+        gameObject.GetComponent<AudioSource>().Play();
     }
 
     void Voda(){
@@ -72,6 +80,9 @@ public class Pokladani : MonoBehaviour
             return;
         Vector2 pos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
         Instantiate(vodaPrefab, new Vector2(pos.x, pos.y), Quaternion.identity, transformy.transform.GetChild(herniObdobi).transform);
+
+        gameObject.GetComponent<AudioSource>().resource = vodaSound;
+        gameObject.GetComponent<AudioSource>().Play();
     }
 
     void Tvor(){
@@ -79,6 +90,10 @@ public class Pokladani : MonoBehaviour
             return;
         Vector2 pos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
         RaycastHit2D hit = Physics2D.Raycast(pos, Vector2.zero);
+
+        gameObject.GetComponent<AudioSource>().resource = spawnNPC;
+        gameObject.GetComponent<AudioSource>().Play();
+
         if (hit.collider != null){ //pokud je kurzor nad objektem (země nebo voda)
             GameObject coll = hit.collider.gameObject;
             if(!coll.CompareTag("zeme") && !coll.CompareTag("voda"))
@@ -101,7 +116,7 @@ public class Pokladani : MonoBehaviour
 
             Destroy(coll);
 
-            gameObject.GetComponent<AudioSource>().resource = vymazat;
+            gameObject.GetComponent<AudioSource>().resource = vymazatSound;
             gameObject.GetComponent<AudioSource>().Play();
         }
     }
@@ -111,6 +126,9 @@ public class Pokladani : MonoBehaviour
             return;
         Vector2 pos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
         Instantiate(zemePrefab, new Vector2(pos.x, pos.y), Quaternion.identity, transformy.transform.GetChild(herniObdobi).transform);
+
+        gameObject.GetComponent<AudioSource>().resource = hlinaSound;
+        gameObject.GetComponent<AudioSource>().Play();
     }
 
     void Clovek(){
@@ -118,5 +136,8 @@ public class Pokladani : MonoBehaviour
             return;
         Vector2 pos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
         Instantiate(clovekPrefab, new Vector2(pos.x, pos.y), Quaternion.identity, transformy.transform.GetChild(herniObdobi).transform);
+
+        gameObject.GetComponent<AudioSource>().resource = clovekSound;
+        gameObject.GetComponent<AudioSource>().Play();
     }
 }

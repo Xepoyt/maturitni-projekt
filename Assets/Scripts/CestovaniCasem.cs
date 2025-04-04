@@ -1,11 +1,14 @@
 using UnityEngine;
 using System.Collections;
+using UnityEngine.Audio;
 
 public class CestovaniCasem : MonoBehaviour
 {
     public GameObject transformy;
     public int zCasu;
     public int doCasu;
+    public AudioResource minSound;
+    public AudioResource budSound;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -28,6 +31,8 @@ public class CestovaniCasem : MonoBehaviour
 
     public IEnumerator PredPrepnutim(){
         if(doCasu > zCasu){ //Když cestujeme do budoucnosti
+            gameObject.GetComponent<AudioSource>().resource = budSound;
+            gameObject.GetComponent<AudioSource>().Play();
 
             //zničení všech budoucích časů
             for(int i = zCasu + 1; i < 4; i++){
@@ -50,6 +55,9 @@ public class CestovaniCasem : MonoBehaviour
             }
         }
         else{ //Když cestujeme do minulosti
+            gameObject.GetComponent<AudioSource>().resource = minSound;
+            gameObject.GetComponent<AudioSource>().Play();
+
             transformy.transform.GetChild(zCasu).gameObject.SetActive(false);
             transformy.transform.GetChild(doCasu).gameObject.SetActive(true);
         }

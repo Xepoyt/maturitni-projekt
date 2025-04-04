@@ -15,7 +15,6 @@ public class SeminkoCollision : MonoBehaviour
     public bool roste = false;
     public LayerMask nebezpeci;
     public LayerMask voda;
-    public AudioResource seminkoSound;
 
     void Start()
     {
@@ -28,9 +27,6 @@ public class SeminkoCollision : MonoBehaviour
         chaluhaPrefab = kamera.GetComponent<Pokladani>().chaluhaPrefab;
 
         gameObject.GetComponent<SpriteRenderer>().sprite = sprites[Random.Range(0, sprites.Length)]; //nastaveni náhodně sprite z pole v inspectoru
-
-        gameObject.GetComponent<AudioSource>().resource = seminkoSound;
-        gameObject.GetComponent<AudioSource>().Play();
     }
 
     void Update()

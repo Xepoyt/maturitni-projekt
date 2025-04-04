@@ -1,5 +1,6 @@
 using UnityEditor.Animations;
 using UnityEngine;
+using UnityEngine.Audio;
 
 public class SuchozemecNPC : NPCParentClass
 {
