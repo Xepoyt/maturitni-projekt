@@ -774,3 +774,145 @@ Start importing Assets/Scripts/BlurController.cs using Guid(0e55dbf727b7d22488de
  -> (artifact id: 'abadc280d6b669b5293561c851ee2c2c') in 0.0035162 seconds
 Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
 
+========================================================================
+Received Import Request.
+  Time since last request: 60.217709 seconds.
+  path: Assets/Scripts/SuchozemecNPC.cs
+  artifactKey: Guid(49e3f8eada6051c469a95c5ea92d2305) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Scripts/SuchozemecNPC.cs using Guid(49e3f8eada6051c469a95c5ea92d2305) Importer(815301076,1909f56bfc062723c751e8b465ee728b) (PreviewImporter)[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+ -> (artifact id: '17af6c2d24dde3398e7a7394b314dee0') in 0.0015148 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 4416.776001 seconds.
+  path: Assets/Images/objekty/dum.aseprite
+  artifactKey: Guid(a49e845218d00f74282b213202dba0b9) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Images/objekty/dum.aseprite using Guid(a49e845218d00f74282b213202dba0b9) Importer(815301076,1909f56bfc062723c751e8b465ee728b) (PreviewImporter)[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+ -> (artifact id: '952dbdad5b0ae8ea68915f6a0150b237') in 0.073786 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 7
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000088 seconds.
+  path: Assets/Images/objekty/dum2.aseprite
+  artifactKey: Guid(ed966493fb39e1f4e8180e0557d52467) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Images/objekty/dum2.aseprite using Guid(ed966493fb39e1f4e8180e0557d52467) Importer(815301076,1909f56bfc062723c751e8b465ee728b) (PreviewImporter)[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+ -> (artifact id: '956dbdf47f6b8afacab05fffbba2abcb') in 0.0291835 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 7
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000018 seconds.
+  path: Assets/Images/objekty/dumSouc.png
+  artifactKey: Guid(ad53b17b5f34ce04382a013a5d4aded7) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Images/objekty/dumSouc.png using Guid(ad53b17b5f34ce04382a013a5d4aded7) Importer(815301076,1909f56bfc062723c751e8b465ee728b) (PreviewImporter)[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+ -> (artifact id: '100d4b9e816a345a326fc721735bedfe') in 0.0186635 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000022 seconds.
+  path: Assets/Images/objekty/dum19st.png
+  artifactKey: Guid(4318db3ced9466f439adeed2bcea6b12) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Images/objekty/dum19st.png using Guid(4318db3ced9466f439adeed2bcea6b12) Importer(815301076,1909f56bfc062723c751e8b465ee728b) (PreviewImporter)[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+ -> (artifact id: '6541f263c09d1acb5ace5ef680fe9936') in 0.0140702 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 27.349398 seconds.
+  path: Assets/Images/objekty/dumSouc.png
+  artifactKey: Guid(ad53b17b5f34ce04382a013a5d4aded7) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Images/objekty/dumSouc.png using Guid(ad53b17b5f34ce04382a013a5d4aded7) Importer(815301076,1909f56bfc062723c751e8b465ee728b) (PreviewImporter)[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+ -> (artifact id: 'a27c124b0bfd13eeef397ad2e41bde39') in 0.0311969 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000013 seconds.
+  path: Assets/Images/objekty/dum19st.png
+  artifactKey: Guid(4318db3ced9466f439adeed2bcea6b12) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Images/objekty/dum19st.png using Guid(4318db3ced9466f439adeed2bcea6b12) Importer(815301076,1909f56bfc062723c751e8b465ee728b) (PreviewImporter)[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+ -> (artifact id: '33891205fb5790a02197286fc122e75f') in 0.0375406 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 973.283620 seconds.
+  path: Assets/Images/objekty/auto.aseprite
+  artifactKey: Guid(8315a520d65e94e41aef048f55fbd407) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Images/objekty/auto.aseprite using Guid(8315a520d65e94e41aef048f55fbd407) Importer(815301076,1909f56bfc062723c751e8b465ee728b) (PreviewImporter)[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+ -> (artifact id: 'e543eebdc7f54fab9c231c7a9e01747e') in 0.045399 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 13
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000016 seconds.
+  path: Assets/Images/objekty/autoAni.png
+  artifactKey: Guid(8a4b50a98460e2c46ae4b780216ca5e3) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Images/objekty/autoAni.png using Guid(8a4b50a98460e2c46ae4b780216ca5e3) Importer(815301076,1909f56bfc062723c751e8b465ee728b) (PreviewImporter)[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+ -> (artifact id: 'ecfb763f10a2e03a09054fa2793ff3c8') in 0.0272639 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 4
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000012 seconds.
+  path: Assets/Images/objekty/autoAniVar2.png
+  artifactKey: Guid(5f9f2ca39842b094d93ba44b06ce4f1f) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Images/objekty/autoAniVar2.png using Guid(5f9f2ca39842b094d93ba44b06ce4f1f) Importer(815301076,1909f56bfc062723c751e8b465ee728b) (PreviewImporter)[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+ -> (artifact id: 'e86fa2bb1eb59e76d26cd44fd0b777c1') in 0.0422238 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 4
+
+========================================================================
+Received Import Request.
+  Time since last request: 43.693066 seconds.
+  path: Assets/Images/objekty/autoAni.png
+  artifactKey: Guid(8a4b50a98460e2c46ae4b780216ca5e3) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Images/objekty/autoAni.png using Guid(8a4b50a98460e2c46ae4b780216ca5e3) Importer(815301076,1909f56bfc062723c751e8b465ee728b) (PreviewImporter)[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+ -> (artifact id: '4d4bb2ac4c5003c45c33faeb4c33b58b') in 0.0434585 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 4
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000014 seconds.
+  path: Assets/Images/objekty/autoAniVar2.png
+  artifactKey: Guid(5f9f2ca39842b094d93ba44b06ce4f1f) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Images/objekty/autoAniVar2.png using Guid(5f9f2ca39842b094d93ba44b06ce4f1f) Importer(815301076,1909f56bfc062723c751e8b465ee728b) (PreviewImporter)[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+ -> (artifact id: 'b3b330591d7601e1e9138fe12b1223f3') in 0.0128388 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 4
+
+========================================================================
+Received Import Request.
+  Time since last request: 22.774811 seconds.
+  path: Assets/Images/objekty/autoAni.png
+  artifactKey: Guid(8a4b50a98460e2c46ae4b780216ca5e3) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Images/objekty/autoAni.png using Guid(8a4b50a98460e2c46ae4b780216ca5e3) Importer(815301076,1909f56bfc062723c751e8b465ee728b) (PreviewImporter)[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+ -> (artifact id: '55a060908ec8042a6d97d6342c47c985') in 0.0235375 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 4
+
+========================================================================
+Received Import Request.
+  Time since last request: 5.927099 seconds.
+  path: Assets/Images/objekty/autoAniVar2.png
+  artifactKey: Guid(5f9f2ca39842b094d93ba44b06ce4f1f) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/Images/objekty/autoAniVar2.png using Guid(5f9f2ca39842b094d93ba44b06ce4f1f) Importer(815301076,1909f56bfc062723c751e8b465ee728b) (PreviewImporter)[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+[PhysX] Initialized MultithreadedTaskDispatcher with 8 workers.
+ -> (artifact id: '753e59e40e59d582a4ab024a966f2642') in 0.0255252 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 4
+
