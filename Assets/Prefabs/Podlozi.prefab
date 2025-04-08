@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 8436029479437108618}
   - component: {fileID: 4552691162267310016}
   - component: {fileID: 5229124028415866580}
+  - component: {fileID: 6534782276452922700}
   m_Layer: 0
   m_Name: Podlozi
   m_TagString: Untagged
@@ -134,3 +135,15 @@ BoxCollider2D:
   m_AutoTiling: 1
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
+--- !u!114 &6534782276452922700
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3968657043248173658}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 34d78b68a5bae6d47b8c171f0e6aff7f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

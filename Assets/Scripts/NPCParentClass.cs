@@ -10,7 +10,7 @@ public abstract class NPCParentClass : MonoBehaviour
     public bool prekazka = false;
     public int velikost = 1;
     public LayerMask nebezpeci;
-    public AudioResource zvuk;
+    public AudioResource[] zvuk;
     public float zvukTime = 0;
     public float zvukTimeout;
 
@@ -18,6 +18,7 @@ public abstract class NPCParentClass : MonoBehaviour
     {
         rychlost = Random.Range(rychlostMinMax.x, rychlostMinMax.y); //náhodné nastavení aktuální rychlosti
         NastavSprite(); //získání správného vzhledu
+        NastavZvukTimeout();
     }
 
     void Update()
@@ -75,8 +76,10 @@ public abstract class NPCParentClass : MonoBehaviour
     public abstract void NastavSprite();
 
     public virtual void PrehrajZvuk(){
-        gameObject.GetComponent<AudioSource>().resource = zvuk;
+        int index = Random.Range(0, zvuk.Length); //náhodný index zvuku
+        gameObject.GetComponent<AudioSource>().resource = zvuk[index];
         gameObject.GetComponent<AudioSource>().Play();
+        Debug.Log("Negr");
     }
 
     public virtual void NastavZvukTimeout(){

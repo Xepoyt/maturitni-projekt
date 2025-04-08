@@ -43,4 +43,6 @@ public class KrtekNPC : NPCParentClass
 
         return hit == null && hitZeme != null;
     }
+
+    public override void PrehrajZvuk(){}
 }

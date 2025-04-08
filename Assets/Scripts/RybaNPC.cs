@@ -48,4 +48,6 @@ public class RybaNPC : NPCParentClass
 
         return hit == null && hitVoda != null;
     }
+
+    public override void PrehrajZvuk(){}
 }

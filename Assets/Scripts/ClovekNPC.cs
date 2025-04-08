@@ -8,6 +8,7 @@ public class ClovekNPC : SuchozemecNPC
     public Sprite[] spritesStredovek;
     public Sprite[] spritesStoletiPary;
     public Sprite[] spritesSoucasnost;
+    public GameObject ovladacCasu;
     public GameObject sliderCasu;
 
     public override void NastavSprite(){

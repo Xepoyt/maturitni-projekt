@@ -9,11 +9,13 @@ public class CestovaniCasem : MonoBehaviour
     public int doCasu;
     public AudioResource minSound;
     public AudioResource budSound;
+    public int[] vyvojLidstva;
+    public int momentalniVyvojLidstva;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        vyvojLidstva = new int[4];
     }
 
     // Update is called once per frame
@@ -54,13 +56,20 @@ public class CestovaniCasem : MonoBehaviour
                     transformy.transform.GetChild(i).gameObject.SetActive(false);
             }
         }
-        else{ //Když cestujeme do minulosti
+        else if(doCasu < zCasu){ //Když cestujeme do minulosti
             gameObject.GetComponent<AudioSource>().resource = minSound;
             gameObject.GetComponent<AudioSource>().Play();
 
             transformy.transform.GetChild(zCasu).gameObject.SetActive(false);
             transformy.transform.GetChild(doCasu).gameObject.SetActive(true);
+
+            for(int i = doCasu + 1; i < 4; i++)
+            {
+                vyvojLidstva[i] = 0; //zrušení vývoje lidstva
+            }
         }
+
+        momentalniVyvojLidstva = vyvojLidstva[doCasu]; //nastavení momentálního vývoje lidstva na aktuální časovou rovinu
     }
 
 
@@ -100,10 +109,14 @@ public class CestovaniCasem : MonoBehaviour
                     if(r < 65){ //2 potomci
                         Instantiate(objekt, new Vector2(objekt.transform.position.x, objekt.transform.position.y + 1), objekt.transform.rotation, objekt.transform.parent);
                     }
-                    if(r > 85){ //0 potomků
+                    if(r < 85 && doCasu != 0 && vyvojLidstva[doCasu] == 0 && objekt.CompareTag("clovek")){ //změnění vývoje lidstva
+                        for(int l = zCasu + 1; l <= doCasu; l++){
+                            vyvojLidstva[l] = vyvojLidstva[l - 1] + 1;
+                        }
+                    }
+                    if (r > 85){ //0 potomků
                         Destroy(objekt);
                     }
-                    
                 }
                 else if(objekt.CompareTag(zvirata[k])){ //pokud je pouze 1 tvor daného druhu
                     Destroy(objekt);

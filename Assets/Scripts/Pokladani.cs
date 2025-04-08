@@ -34,12 +34,13 @@ public class Pokladani : MonoBehaviour
 
     void Update()
     {
+        herniObdobi = sliderCasu.GetComponent<SliderCasu>().casStartu;
+
         if (EventSystem.current.IsPointerOverGameObject()) //pokud je myš nad herním objektem, tak se metoda neprovede
             return;
 
         if (Input.GetKey(KeyCode.Mouse0)) //pokud hráč klikne levím tlačítkem myši
         {
-            herniObdobi = sliderCasu.GetComponent<SliderCasu>().casStartu;
             if(time == 0){
                 switch(menu.zvoleno){ //Podle aktuálního výběru zavolá odpovídající metodu
                     case 0: Seminko(); break;

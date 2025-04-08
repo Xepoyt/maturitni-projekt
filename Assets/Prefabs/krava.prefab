@@ -187,7 +187,8 @@ MonoBehaviour:
   nebezpeci:
     serializedVersion: 2
     m_Bits: 193
-  zvuk: {fileID: 8300000, guid: 744f4df59136aa240abf779d262f195f, type: 3}
+  zvuk:
+  - {fileID: 8300000, guid: e5d588eea462e5a40b8b6559ed49e346, type: 3}
   zvukTime: 0
   zvukTimeout: 0
   animators:

@@ -82,7 +82,7 @@ public class SeminkoCollision : MonoBehaviour
         Vector2 newposRight = new Vector2(rayPosRight.x - odStrany, rayPosRight.y);
         Debug.DrawLine(rayPosRight, newposRight, Color.blue);
 
-        if (hit.collider != null){  //pokud je něco pod objektem
+        if (hit.collider != null && hit.collider.CompareTag("zeme")){  //pokud je země pod objektem
             if(hitLeft.collider == null || hitRight.collider == null){  //pokud je jedna nebo druhá strana ve vzduchu
                 Vector3 pos2 = hit.collider.gameObject.GetComponent<ZemeCollision>().pos;
 

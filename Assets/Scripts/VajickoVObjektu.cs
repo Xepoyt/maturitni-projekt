@@ -10,7 +10,6 @@ public class VajickoVObjektu : MonoBehaviour
     public int casVylihnuti = 2;
     public GameObject rybaPrefab;
     public GameObject krtekPrefab;
-    public AudioResource SpawnNPC;
 
     void Start()
     {
@@ -21,9 +20,6 @@ public class VajickoVObjektu : MonoBehaviour
         herniObdobi = kamera.GetComponent<Pokladani>().herniObdobi;
         //spouští metodu Vylihnout
         Invoke("Vylihnout", casVylihnuti);
-
-        gameObject.GetComponent<AudioSource>().resource = SpawnNPC;
-        gameObject.GetComponent<AudioSource>().Play();
     }
 
     void Vylihnout(){
