@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Audio;
 
 public class SeminkoCollision : MonoBehaviour
 {
@@ -15,10 +16,9 @@ public class SeminkoCollision : MonoBehaviour
     public LayerMask nebezpeci;
     public LayerMask voda;
 
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        //naplnění všech potřebných proměnných
         kamera = GameObject.Find("Main Camera");
         sliderCasu = kamera.GetComponent<Pokladani>().sliderCasu;
         transformy = kamera.GetComponent<Pokladani>().transformy;
@@ -26,32 +26,25 @@ public class SeminkoCollision : MonoBehaviour
         stromPrefab = kamera.GetComponent<Pokladani>().stromPrefab;
         chaluhaPrefab = kamera.GetComponent<Pokladani>().chaluhaPrefab;
 
-        gameObject.GetComponent<SpriteRenderer>().sprite = sprites[Random.Range(0, sprites.Length)]; //nastaveni random spritu z pole v inspectoru
+        gameObject.GetComponent<SpriteRenderer>().sprite = sprites[Random.Range(0, sprites.Length)]; //nastaveni náhodně sprite z pole v inspectoru
     }
 
-    // Update is called once per frame
     void Update()
     {
-        if(gameObject.GetComponent<Grabbable>().drzeno) return;
-        ////Debug.DrawLine(new Vector2(transform.position.x - transform.localScale.x / 2, transform.position.y + 0.25f), new Vector2(transform.position.x + transform.localScale.x / 2, transform.position.y + 0.25f), Color.blue);
+        if(gameObject.GetComponent<Grabbable>().drzeno) //pokud je semínko drženo, nestane se nic
+            return;
 
-        //TODO: zaridit aby se kontrola neprovadela kazdy update (kvuli vykonu)
         Kontrola();
 
         //po 10s od zasazeni znicit seminko, spawnout strom
-        //TODO: seminko pod vodou -> ?chaluha?
         if(transform.hasChanged && !roste){
-            Debug.Log("rostu");
             roste = true;
             Invoke("Rust", 10);
         }
     }
 
     void OnCollisionEnter2D(Collision2D col){
-        Debug.Log("kolize");
-
-        if(!col.gameObject.CompareTag("zeme")){ //pokud se seminko dotkne neco jineho nez zeme
-            Debug.Log("niceni");
+        if(!col.gameObject.CompareTag("zeme")){ //pokud se semínko dotkne něčeho jiného než země
             Destroy(gameObject);
             return;
         }
@@ -63,15 +56,10 @@ public class SeminkoCollision : MonoBehaviour
         RaycastHit2D vrsek = Physics2D.Raycast(new Vector2(pos.x - 0.15f, pos.y + 0.6f), Vector2.right, 0.15f, nebezpeci); //raycast nad seminkem
         Debug.DrawLine(new Vector2(pos.x - 0.15f, pos.y + 0.6f), new Vector2(pos.x + 0.15f, pos.y + 0.6f), Color.magenta); //vykresleni raycastu ve scene
 
-        while(vrsek.collider != null){
-            Debug.Log(vrsek.collider);
-            Debug.Log("niceni kvuli zasypani");
+        while(vrsek.collider != null){ //zasypání semínka
             Destroy(gameObject);
             return;
         }
-
-
-        //*tomasovo kod zkopirovanej z ZemeCollision.cs
 
         Vector2 rayPos = new Vector2(pos.x - (size.x / 2f), pos.y - (size.y / 2f) - 0.05f);    //startovní pozice raycastu 
         RaycastHit2D hit = Physics2D.Raycast(rayPos, Vector2.right, size.x);                   //vytváření raycastu
@@ -94,9 +82,8 @@ public class SeminkoCollision : MonoBehaviour
         Vector2 newposRight = new Vector2(rayPosRight.x - odStrany, rayPosRight.y);
         Debug.DrawLine(rayPosRight, newposRight, Color.blue);
 
-        if (hit.collider != null){  //pokud je něco pod objektem
+        if (hit.collider != null && hit.collider.CompareTag("zeme")){  //pokud je země pod objektem
             if(hitLeft.collider == null || hitRight.collider == null){  //pokud je jedna nebo druhá strana ve vzduchu
-                //* tady zacinaji moje upravy
                 Vector3 pos2 = hit.collider.gameObject.GetComponent<ZemeCollision>().pos;
 
                 if(hitLeft.collider == null)
@@ -107,8 +94,7 @@ public class SeminkoCollision : MonoBehaviour
     }
 
     void Rust(){
-
-        //v - pokud je seminko pod vodou
+        //pokud je seminko pod vodou
         RaycastHit2D podVodou = Physics2D.Raycast(new Vector2(transform.position.x - transform.localScale.x / 2, transform.position.y + 0.25f), Vector2.right, transform.localScale.x, voda);
         if(podVodou.collider != null){
             RaycastHit2D hloubka = Physics2D.Raycast(new Vector2(transform.position.x - transform.localScale.x / 2, transform.position.y + 1.58f), Vector2.right, transform.localScale.x, voda);
@@ -120,9 +106,10 @@ public class SeminkoCollision : MonoBehaviour
             }
         }
 
-        //v - pokud neni
+        //pokud není pod vodou
         else Instantiate(stromPrefab, new Vector3(transform.position.x, transform.position.y + 1.58f, transform.position.z), Quaternion.identity, transformy.transform.GetChild(herniObdobi).transform);
         
+        //zničení semínka
         Destroy(gameObject);
     }
 }

@@ -885,7 +885,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 2068941079}
         m_TargetAssemblyTypeName: MenuTlacitka, Assembly-CSharp
-        m_MethodName: konecZmacknuto
+        m_MethodName: KonecZmacknuto
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1170,7 +1170,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 2068941079}
         m_TargetAssemblyTypeName: MenuTlacitka, Assembly-CSharp
-        m_MethodName: hratZmacknuto
+        m_MethodName: HratZmacknuto
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

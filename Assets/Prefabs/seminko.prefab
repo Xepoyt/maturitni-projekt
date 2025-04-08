@@ -130,6 +130,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: de6de2022cf04bc4884bea09d2e4c398, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  kamera: {fileID: 0}
+  transformy: {fileID: 0}
+  sliderCasu: {fileID: 0}
+  herniObdobi: 0
+  stromPrefab: {fileID: 0}
+  chaluhaPrefab: {fileID: 0}
   sprites:
   - {fileID: 1651720841120545121, guid: ae163de5324ae2e4d8de997a3a738e3f, type: 3}
   - {fileID: 2530736503596737670, guid: ae163de5324ae2e4d8de997a3a738e3f, type: 3}
@@ -141,6 +147,7 @@ MonoBehaviour:
   voda:
     serializedVersion: 2
     m_Bits: 128
+  seminkoSound: {fileID: 8300000, guid: dcb851ec60dd8014ba1e7829a102a1ad, type: 3}
 --- !u!61 &2772223136503003655
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -200,4 +207,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   drzeno: 0
+  tedChyceno: 0
+  tedPusteno: 0
   kamera: {fileID: 0}

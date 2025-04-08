@@ -9,22 +9,8 @@ public class SliderCasu : MonoBehaviour
 
     public void ZmenaCasu(){
         casCile = (int)gameObject.GetComponent<Slider>().value;
-        switch (casCile)
-        {
-            case 0:
-                Debug.Log("zmena casu - pravek"); 
-                break;
-            case 1:
-                Debug.Log("zmena casu - stredovek"); 
-                break;
-            case 2:
-                Debug.Log("zmena casu - stoleti pary"); 
-                break;
-            case 3:
-                Debug.Log("zmena casu - soucasnost"); 
-                break;
-        }
-        ovladacCasu.GetComponent<CestovaniCasem>().presun(casStartu, casCile);
+        //spustí cestování časem
+        ovladacCasu.GetComponent<CestovaniCasem>().Presun(casStartu, casCile);
         casStartu = casCile;
     }
 }

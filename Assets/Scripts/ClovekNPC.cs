@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Audio;
 
 public class ClovekNPC : SuchozemecNPC
 {
@@ -7,12 +8,13 @@ public class ClovekNPC : SuchozemecNPC
     public Sprite[] spritesStredovek;
     public Sprite[] spritesStoletiPary;
     public Sprite[] spritesSoucasnost;
+    public GameObject ovladacCasu;
     public GameObject sliderCasu;
-    public override void NastavSprite()
-    {
-        sliderCasu = GameObject.Find("Slider");
 
-        sprites = new Sprite[][]{spritesPravek, spritesStredovek, spritesStoletiPary, spritesSoucasnost};
+    public override void NastavSprite(){
+        sliderCasu = GameObject.Find("Slider"); //naplnění proměnné sliderCasu
+
+        sprites = new Sprite[][]{spritesPravek, spritesStredovek, spritesStoletiPary, spritesSoucasnost}; //naplnění proměnné sprites
         gameObject.GetComponent<SpriteRenderer>().sprite = sprites[sliderCasu.GetComponent<SliderCasu>().casStartu][Random.Range(0, sprites[sliderCasu.GetComponent<SliderCasu>().casStartu].Length)]; //nastaveni random spritu z pole v inspectoru + vyber pole podle obdobi
     }
 }
