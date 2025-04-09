@@ -4,6 +4,7 @@ using System.Collections;
 public class EvoluceCloveka : MonoBehaviour
 {
     public GameObject ovladacCasu;
+    public UkolManager ukol;
     public int vyvojCloveka;
     public GameObject seminkoPrefab;
     public float seminkoTime = 0;
@@ -15,6 +16,7 @@ public class EvoluceCloveka : MonoBehaviour
     private void Start()
     {
         ovladacCasu = GameObject.Find("ovladacCasu"); //naplňuje proměnnou ovladacCasu
+        ukol = GameObject.Find("Canvas").transform.Find("ukol").gameObject.GetComponent<UkolManager>(); //naplňuje proměnnou ukol
         NastavSeminkoTimeOut();
         NastavDumTimeOut();
     }
@@ -58,6 +60,8 @@ public class EvoluceCloveka : MonoBehaviour
             GameObject parent = transform.parent.gameObject;
             GameObject seminko = Instantiate(seminkoPrefab, new Vector2(transform.position.x, transform.position.y), Quaternion.identity);
             seminko.transform.SetParent(parent.transform);
+
+            ukol.stromuZasazeno++; //Zvýšení počtu zasazených stromů
         }
     }
 

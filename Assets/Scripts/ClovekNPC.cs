@@ -1,20 +1,35 @@
 using UnityEngine;
 using UnityEngine.Audio;
+using UnityEditor.Animations;
+using NUnit.Framework;
 
 public class ClovekNPC : SuchozemecNPC
 {
-    private Sprite[][] sprites;
-    public Sprite[] spritesPravek;
-    public Sprite[] spritesStredovek;
-    public Sprite[] spritesStoletiPary;
-    public Sprite[] spritesSoucasnost;
+    private AnimatorController[][] animators;
+    public AnimatorController[] animatorsPravek;
+    public AnimatorController[] animatorsStredovek;
+    public AnimatorController[] animatorsStoletiPary;
+    public AnimatorController[] animatorsSoucasnost;
     public GameObject ovladacCasu;
-    public GameObject sliderCasu;
+    int vyvojCloveka;
+    int puvodniVyvojCloveka = 0;
 
     public override void NastavSprite(){
-        sliderCasu = GameObject.Find("Slider"); //naplnění proměnné sliderCasu
+        ovladacCasu = GameObject.Find("ovladacCasu"); //naplňuje proměnnou ovladacCasu
+        Debug.Log("Vyvoj cloveka: " + vyvojCloveka); //debugování aktuálního vývoje lidstva
 
-        sprites = new Sprite[][]{spritesPravek, spritesStredovek, spritesStoletiPary, spritesSoucasnost}; //naplnění proměnné sprites
-        gameObject.GetComponent<SpriteRenderer>().sprite = sprites[sliderCasu.GetComponent<SliderCasu>().casStartu][Random.Range(0, sprites[sliderCasu.GetComponent<SliderCasu>().casStartu].Length)]; //nastaveni random spritu z pole v inspectoru + vyber pole podle obdobi
+        animators = new AnimatorController[][]{animatorsPravek, animatorsStredovek, animatorsStoletiPary, animatorsSoucasnost}; //naplnění proměnné animators
+        gameObject.GetComponent<Animator>().runtimeAnimatorController = animators[vyvojCloveka][Random.Range(0, animators[vyvojCloveka].Length)]; //nastaveni random spritu z pole v inspectoru + vyber pole podle obdobi
+    }
+
+    public override void Update()
+    {
+        base.Update();
+        vyvojCloveka = ovladacCasu.GetComponent<CestovaniCasem>().momentalniVyvojLidstva; //získání aktuálního vývoje lidstva z ovladace casu
+
+        if(vyvojCloveka != puvodniVyvojCloveka){ //pokud se vyvoj cloveka zmenil, nastavi se novy sprite
+            NastavSprite();
+            puvodniVyvojCloveka = vyvojCloveka; //nastavení původního vývoje lidstva na aktuální vývoj lidstva
+        }
     }
 }

@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 7722731809322387722}
   - component: {fileID: -7545449214380441136}
   - component: {fileID: 3409875142763930776}
+  - component: {fileID: 3970613524227857996}
   m_Layer: 9
   m_Name: clovek
   m_TagString: clovek
@@ -197,16 +198,27 @@ MonoBehaviour:
   minDelkaSchodu: 0.25
   delkaTvora: 0.27
   vyskaTvora: 0.85
-  spritesPravek:
-  - {fileID: 21300000, guid: aba96df148d69e24189a2b17dd072ec0, type: 3}
-  spritesStredovek:
-  - {fileID: 21300000, guid: aba96df148d69e24189a2b17dd072ec0, type: 3}
-  spritesStoletiPary:
-  - {fileID: 21300000, guid: aba96df148d69e24189a2b17dd072ec0, type: 3}
-  spritesSoucasnost:
-  - {fileID: 21300000, guid: aba96df148d69e24189a2b17dd072ec0, type: 3}
+  animatorsPravek:
+  - {fileID: 9100000, guid: 57f2b96e984ce314392211f6f9fe3a69, type: 2}
+  - {fileID: 9100000, guid: 9f6c57b86dfb2cf4e95ce490c8dc90e5, type: 2}
+  - {fileID: 9100000, guid: d71137f724cc95c43afbc6917174810b, type: 2}
+  - {fileID: 9100000, guid: 1bafdb695d848a04d95ed384ff35ef7d, type: 2}
+  animatorsStredovek:
+  - {fileID: 9100000, guid: c6d8a7f5a28cb0b409397d56e9fb1e9d, type: 2}
+  - {fileID: 9100000, guid: f830ed68bc279264ea6b67eb1f7d7a5b, type: 2}
+  - {fileID: 9100000, guid: 3d56f57d44127c349832b7f75e6e4a0c, type: 2}
+  - {fileID: 9100000, guid: dd8e4fd8848163843a9339c548ea3e8f, type: 2}
+  animatorsStoletiPary:
+  - {fileID: 9100000, guid: f7f2815aab83a434391ee3eb68182e82, type: 2}
+  - {fileID: 9100000, guid: 088cb9d7952122345a0e147f5aa039b2, type: 2}
+  - {fileID: 9100000, guid: a6317d9caaa1a18408c54eb6f2bb569c, type: 2}
+  - {fileID: 9100000, guid: 9c9125dc5983a9146a395bf446215961, type: 2}
+  animatorsSoucasnost:
+  - {fileID: 9100000, guid: 8a72fc5ca4b20f44dae0838a1201ba2b, type: 2}
+  - {fileID: 9100000, guid: 212c23b1ac5da46448642d1b4d451cb2, type: 2}
+  - {fileID: 9100000, guid: d2a3c08acf5951b43ab037bdf05270ff, type: 2}
+  - {fileID: 9100000, guid: 115c0ebb31e960844bb810549b1f86d5, type: 2}
   ovladacCasu: {fileID: 0}
-  sliderCasu: {fileID: 0}
 --- !u!114 &7722731809322387722
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -340,3 +352,25 @@ MonoBehaviour:
   dumPrefab: {fileID: 2893802256734549475, guid: 01b35a2f099642b44a6127854fc7a59a, type: 3}
   dumTime: 0
   dumTimeOut: 0
+--- !u!95 &3970613524227857996
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7717785998548564793}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 57f2b96e984ce314392211f6f9fe3a69, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
