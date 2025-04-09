@@ -9,6 +9,7 @@ public class Pokladani : MonoBehaviour
     public GameObject sliderCasu;
     public int herniObdobi = 0;
     public Menu menu;
+    public GameObject ukol;
     public GameObject zemePrefab;
     public GameObject seminkoPrefab;
     public GameObject clovekPrefab;
@@ -119,6 +120,8 @@ public class Pokladani : MonoBehaviour
 
             gameObject.GetComponent<AudioSource>().resource = vymazatSound;
             gameObject.GetComponent<AudioSource>().Play();
+
+            ukol.GetComponent<UkolManager>().vygumovano++; //zvětšení počtu vygumovaných objektů
         }
     }
 

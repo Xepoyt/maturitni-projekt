@@ -15,5 +15,9 @@ public class DumMisto : MonoBehaviour
         {
             Destroy(gameObject);
         }
+        else{
+            UkolManager ukol = GameObject.Find("Canvas").transform.Find("ukol").gameObject.GetComponent<UkolManager>(); //naplňuje proměnnou ukol
+            ukol.domuPostaveno++; //zvětšení počtu postavených domů
+        }
     }
 }

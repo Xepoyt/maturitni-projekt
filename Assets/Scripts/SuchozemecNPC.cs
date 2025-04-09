@@ -1,5 +1,7 @@
+using Unity.VisualScripting;
 using UnityEditor.Animations;
 using UnityEngine;
+using UnityEngine.Animations;
 using UnityEngine.Audio;
 
 public class SuchozemecNPC : NPCParentClass
@@ -62,5 +64,10 @@ public class SuchozemecNPC : NPCParentClass
     public override Vector2 ZpracujCil()
     {
         return cil;
+    }
+
+    public override void Update()
+    {
+        base.Update(); //zavolání Update z rodičovské třídy
     }
 }

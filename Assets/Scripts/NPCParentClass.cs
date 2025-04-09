@@ -21,7 +21,7 @@ public abstract class NPCParentClass : MonoBehaviour
         NastavZvukTimeout();
     }
 
-    void Update()
+    public virtual void Update()
     {
         if(gameObject.GetComponent<Grabbable>().drzeno) return; //pokud je NPC drženo, nestane se nic
 

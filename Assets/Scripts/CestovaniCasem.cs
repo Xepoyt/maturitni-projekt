@@ -121,6 +121,10 @@ public class CestovaniCasem : MonoBehaviour
                     if (r > 85){ //0 potomků
                         Destroy(objekt);
                     }
+                    if(k == 1){
+                        UkolManager ukol = GameObject.Find("Canvas").transform.Find("ukol").gameObject.GetComponent<UkolManager>();
+                        ukol.mnozenyDobytek = true; //zvětšení počtu vygumovaných objektů
+                    }
                 }
                 else if(objekt.CompareTag(zvirata[k])){ //pokud je pouze 1 tvor daného druhu
                     Destroy(objekt);
