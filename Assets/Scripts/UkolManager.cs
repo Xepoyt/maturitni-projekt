@@ -116,7 +116,6 @@ public class UkolManager : MonoBehaviour
                 }
                 break;
             case 12:
-                //TODO: "zalozit metodu pro sestrojeni aut"
                 if(autSestrojeno >= 3){ //Pokud je sestrojeno 3 aut, tak se úkol splní
                     zmenUkol();
                 }

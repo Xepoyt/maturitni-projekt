@@ -1268,6 +1268,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 8976903605441129629, guid: 0a7da4fc23e476542a0a81f5826a02f7, type: 3}
     - target: {fileID: 7965810402997904794, guid: 766bf61e2a2b21d4ca337705c18e8950, type: 3}
+      propertyPath: zemePrefab
+      value: 
+      objectReference: {fileID: 5641994377896615473, guid: aab453546def31543b416c505aff02a3, type: 3}
+    - target: {fileID: 7965810402997904794, guid: 766bf61e2a2b21d4ca337705c18e8950, type: 3}
       propertyPath: clovekSound
       value: 
       objectReference: {fileID: 8300000, guid: 744f4df59136aa240abf779d262f195f, type: 3}

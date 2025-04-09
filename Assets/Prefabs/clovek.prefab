@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: 7722731809322387722}
   - component: {fileID: -7545449214380441136}
   - component: {fileID: 3409875142763930776}
-  - component: {fileID: 3970613524227857996}
+  - component: {fileID: -4359866237250932850}
   m_Layer: 9
   m_Name: clovek
   m_TagString: clovek
@@ -345,6 +345,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   ovladacCasu: {fileID: 0}
+  ukol: {fileID: 0}
   vyvojCloveka: 0
   seminkoPrefab: {fileID: 7325283776887468608, guid: f1eed52bcd5dca340b5bebcacfef07a8, type: 3}
   seminkoTime: 0
@@ -352,6 +353,28 @@ MonoBehaviour:
   dumPrefab: {fileID: 2893802256734549475, guid: 01b35a2f099642b44a6127854fc7a59a, type: 3}
   dumTime: 0
   dumTimeOut: 0
-  autoPrefab: {fileID: 6474681987083232076, guid: 8767db11f834d50499aa1c39299e8cca, type: 3}
+  autoPrefab: {fileID: 8576467815686475752, guid: faecccb42a3173544b1a170f36c2491e, type: 3}
   autoTime: 0
   autoTimeOut: 0
+--- !u!95 &-4359866237250932850
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7717785998548564793}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 57f2b96e984ce314392211f6f9fe3a69, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
