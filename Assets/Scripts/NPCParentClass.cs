@@ -79,7 +79,6 @@ public abstract class NPCParentClass : MonoBehaviour
         int index = Random.Range(0, zvuk.Length); //náhodný index zvuku
         gameObject.GetComponent<AudioSource>().resource = zvuk[index];
         gameObject.GetComponent<AudioSource>().Play();
-        Debug.Log("Negr");
     }
 
     public virtual void NastavZvukTimeout(){

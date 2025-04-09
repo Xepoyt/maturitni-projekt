@@ -64,7 +64,7 @@ public class Pokladani : MonoBehaviour
     {
         Vector2 mousePosition = Camera.main.ScreenToWorldPoint(Input.mousePosition); //pozice kurozoru
         RaycastHit2D hit = Physics2D.Raycast(mousePosition, Vector2.zero); //detekce kolize myši s objekty
-        return hit.collider != null || EventSystem.current.IsPointerOverGameObject() || grabbing;
+        return (hit.collider != null && !hit.collider.CompareTag("dum")) || EventSystem.current.IsPointerOverGameObject() || grabbing;
     }
 
     void Seminko(){
@@ -113,7 +113,7 @@ public class Pokladani : MonoBehaviour
         if (hit.collider != null){ //pokud je kurzor nad objektem
             GameObject coll = hit.collider.gameObject;
             //maže jen určité tagy
-            if(!coll.CompareTag("zeme") && !coll.CompareTag("seminko") && !coll.CompareTag("voda") && !coll.CompareTag("clovek") && !coll.CompareTag("krava") && !coll.CompareTag("ryba") && !coll.CompareTag("krtek") && !coll.CompareTag("ptak"))
+            if(!coll.CompareTag("zeme") && !coll.CompareTag("seminko") && !coll.CompareTag("voda") && !coll.CompareTag("clovek") && !coll.CompareTag("krava") && !coll.CompareTag("ryba") && !coll.CompareTag("krtek") && !coll.CompareTag("ptak") && !coll.CompareTag("dum") && !coll.CompareTag("auto"))
                 return;
 
             Destroy(coll);

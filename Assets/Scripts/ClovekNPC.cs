@@ -16,7 +16,7 @@ public class ClovekNPC : SuchozemecNPC
 
     public override void NastavSprite(){
         ovladacCasu = GameObject.Find("ovladacCasu"); //naplňuje proměnnou ovladacCasu
-        Debug.Log("Vyvoj cloveka: " + vyvojCloveka); //debugování aktuálního vývoje lidstva
+        vyvojCloveka = ovladacCasu.GetComponent<CestovaniCasem>().momentalniVyvojLidstva; //získání aktuálního vývoje lidstva z ovladace casu
 
         animators = new AnimatorController[][]{animatorsPravek, animatorsStredovek, animatorsStoletiPary, animatorsSoucasnost}; //naplnění proměnné animators
         gameObject.GetComponent<Animator>().runtimeAnimatorController = animators[vyvojCloveka][Random.Range(0, animators[vyvojCloveka].Length)]; //nastaveni random spritu z pole v inspectoru + vyber pole podle obdobi
@@ -25,7 +25,6 @@ public class ClovekNPC : SuchozemecNPC
     public override void Update()
     {
         base.Update();
-        vyvojCloveka = ovladacCasu.GetComponent<CestovaniCasem>().momentalniVyvojLidstva; //získání aktuálního vývoje lidstva z ovladace casu
 
         if(vyvojCloveka != puvodniVyvojCloveka){ //pokud se vyvoj cloveka zmenil, nastavi se novy sprite
             NastavSprite();

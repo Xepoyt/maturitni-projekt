@@ -22,7 +22,7 @@ public class UkolManager : MonoBehaviour
         "Nechte lidi sestrojit 3 auta"
     };
     public TextMeshProUGUI text;
-    int ukolIndex = 0;
+    public int ukolIndex = 0;
 
     public Menu menu;
     public GameObject ovladacCasu;
@@ -46,7 +46,10 @@ public class UkolManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        switch(ukolIndex){
+        if(transformy.transform.childCount < 4)
+            return;
+
+        switch (ukolIndex){
             case 0:
                 if (menu.zvoleno == 4) //Pokud je vybrána hlína, tak se úkol splní
                 {
@@ -116,7 +119,6 @@ public class UkolManager : MonoBehaviour
                 }
                 break;
             case 12:
-                //TODO: "zalozit metodu pro sestrojeni aut"
                 if(autSestrojeno >= 3){ //Pokud je sestrojeno 3 aut, tak se úkol splní
                     zmenUkol();
                 }

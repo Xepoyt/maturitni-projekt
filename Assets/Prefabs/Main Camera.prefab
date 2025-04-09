@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 2019080151508122483}
   - component: {fileID: 8189210884930349863}
   - component: {fileID: 7965810402997904794}
+  - component: {fileID: 5405783269278770695}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -75,7 +76,7 @@ Camera:
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
-    m_Bits: 8055
+    m_Bits: 16247
   m_RenderingPath: -1
   m_TargetTexture: {fileID: 0}
   m_TargetDisplay: 0
@@ -173,13 +174,117 @@ MonoBehaviour:
   sliderCasu: {fileID: 0}
   herniObdobi: 0
   menu: {fileID: 0}
-  zemePrefab: {fileID: 3922956662227690500, guid: d84bcec11a25d9a4fa984f0df2f702a3, type: 3}
+  ukol: {fileID: 0}
+  zemePrefab: {fileID: 5641994377896615473, guid: aab453546def31543b416c505aff02a3, type: 3}
   seminkoPrefab: {fileID: 7325283776887468608, guid: f1eed52bcd5dca340b5bebcacfef07a8, type: 3}
   clovekPrefab: {fileID: 7717785998548564793, guid: a7e9f5411546a1747b9e2aeb418e5538, type: 3}
   stromPrefab: {fileID: 6778459909044892302, guid: 6b963693ce48cf44eb09d2eda0c3e621, type: 3}
   chaluhaPrefab: {fileID: 9144048523078501370, guid: 52cec683652963749bae676ae084ced3, type: 3}
-  vodaPrefab: {fileID: 0}
-  vajickoPrefab: {fileID: 0}
-  vajickoVObjektuPrefab: {fileID: 0}
-  timeout: 0.05
+  vodaPrefab: {fileID: 8976903605441129629, guid: 0a7da4fc23e476542a0a81f5826a02f7, type: 3}
+  vajickoPrefab: {fileID: 5508991782346939815, guid: ab595aeac81e05c489496c7faedae023, type: 3}
+  vajickoVObjektuPrefab: {fileID: 5508991782346939815, guid: 6060bd722412ce04ab0dc52c562ebae5, type: 3}
+  timeout: 0.1
   grabbing: 0
+  vymazatSound: {fileID: 8300000, guid: 0f973dad2fea05e4ba7d67b1821a1e4d, type: 3}
+  hlinaSound: {fileID: 8300000, guid: 93d53be676a7b844587eac4023735de0, type: 3}
+  vodaSound: {fileID: 8300000, guid: 98391d5f4699aef4f956d89d0ed219bd, type: 3}
+  seminkoSound: {fileID: 8300000, guid: dcb851ec60dd8014ba1e7829a102a1ad, type: 3}
+  spawnNPC: {fileID: 8300000, guid: 7281b2d5a50ac9649ba2e3df71b53c47, type: 3}
+  clovekSound: {fileID: 8300000, guid: 744f4df59136aa240abf779d262f195f, type: 3}
+--- !u!82 &5405783269278770695
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5348090531556552975}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4

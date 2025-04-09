@@ -14,6 +14,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/MainScene.unity
     guid: 0fa25ac295e3add4c857bbf2fd56a106
+  - enabled: 1
+    path: Assets/Scenes/SkoreScene.unity
+    guid: 6e41a3fdd68458a48b8374dce535564b
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0

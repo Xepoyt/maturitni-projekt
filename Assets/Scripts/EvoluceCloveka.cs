@@ -109,6 +109,7 @@ public class EvoluceCloveka : MonoBehaviour
         GameObject parent = transform.parent.gameObject;
         GameObject auto = Instantiate(autoPrefab, new Vector2(transform.position.x, -1.7f), Quaternion.identity);
         auto.transform.SetParent(parent.transform);
+        ukol.autSestrojeno++; //Zvýšení počtu sestrojených aut
     }
 
     public void NastavSeminkoTimeOut()
