@@ -85,10 +85,11 @@ public class SeminkoCollision : MonoBehaviour
         if (hit.collider != null && hit.collider.CompareTag("zeme")){  //pokud je země pod objektem
             if(hitLeft.collider == null || hitRight.collider == null){  //pokud je jedna nebo druhá strana ve vzduchu
                 Vector3 pos2 = hit.collider.gameObject.GetComponent<ZemeCollision>().pos;
+                Vector3 size2 = hit.collider.gameObject.GetComponent<ZemeCollision>().sr.size;
 
-                if(hitLeft.collider == null)
-                    transform.position = new Vector3(pos2.x - (size.x * 1.5f), pos2.y, 0);    //přemístění vedle spodního blocku
-                else transform.position = new Vector3(pos2.x + (size.x * 1.5f), pos2.y, 0);
+                if (hitLeft.collider == null)
+                    transform.position = new Vector3(pos2.x - (size2.x / 2f), pos.y, 0);    //přemístění vedle spodního blocku
+                else transform.position = new Vector3(pos2.x + (size2.x / 2f), pos.y, 0);
             }
         }
     }

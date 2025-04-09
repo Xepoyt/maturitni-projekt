@@ -11,12 +11,16 @@ public class EvoluceCloveka : MonoBehaviour
     public GameObject dumPrefab;
     public float dumTime = 0;
     public float dumTimeOut;
+    public GameObject autoPrefab;
+    public float autoTime = 0;
+    public float autoTimeOut;
 
     private void Start()
     {
         ovladacCasu = GameObject.Find("ovladacCasu"); //naplňuje proměnnou ovladacCasu
         NastavSeminkoTimeOut();
         NastavDumTimeOut();
+        NastavAutoTimeOut();
     }
 
     void Update()
@@ -34,6 +38,12 @@ public class EvoluceCloveka : MonoBehaviour
         if(vyvojCloveka > 1)
         {
             StaveniDomu();
+        }
+
+        //Pokud je vývoj člověka větší než 2, může vytvářet auta
+        if(vyvojCloveka > 2)
+        {
+            VytvareniAuta();
         }
     }
 
@@ -79,6 +89,24 @@ public class EvoluceCloveka : MonoBehaviour
         seminko.transform.SetParent(parent.transform);
     }
 
+    public void VytvareniAuta()
+    {
+        //Člověk může vytvářet auta pouze jednou za časový interval
+        if (autoTime < autoTimeOut)
+        {
+            autoTime += Time.deltaTime;
+            return;
+        }
+
+        NastavAutoTimeOut();
+        autoTime = 0;
+
+        //Vytváření auta
+        GameObject parent = transform.parent.gameObject;
+        GameObject auto = Instantiate(autoPrefab, new Vector2(transform.position.x, -1.7f), Quaternion.identity);
+        auto.transform.SetParent(parent.transform);
+    }
+
     public void NastavSeminkoTimeOut()
     {
         seminkoTimeOut = Random.Range(500, 1000) / 100.0f;
@@ -87,5 +115,10 @@ public class EvoluceCloveka : MonoBehaviour
     public void NastavDumTimeOut()
     {
         dumTimeOut = Random.Range(1500, 3000) / 100.0f;
+    }
+
+    public void NastavAutoTimeOut()
+    {
+        autoTimeOut = Random.Range(2000, 5000) / 100.0f;
     }
 }

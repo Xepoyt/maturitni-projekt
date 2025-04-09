@@ -340,3 +340,6 @@ MonoBehaviour:
   dumPrefab: {fileID: 2893802256734549475, guid: 01b35a2f099642b44a6127854fc7a59a, type: 3}
   dumTime: 0
   dumTimeOut: 0
+  autoPrefab: {fileID: 6474681987083232076, guid: 8767db11f834d50499aa1c39299e8cca, type: 3}
+  autoTime: 0
+  autoTimeOut: 0

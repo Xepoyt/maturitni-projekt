@@ -9,12 +9,11 @@ public class ClovekNPC : SuchozemecNPC
     public Sprite[] spritesStoletiPary;
     public Sprite[] spritesSoucasnost;
     public GameObject ovladacCasu;
-    public GameObject sliderCasu;
 
     public override void NastavSprite(){
-        sliderCasu = GameObject.Find("Slider"); //naplnění proměnné sliderCasu
+        ovladacCasu = GameObject.Find("ovladacCasu"); //naplnění proměnné sliderCasu
 
         sprites = new Sprite[][]{spritesPravek, spritesStredovek, spritesStoletiPary, spritesSoucasnost}; //naplnění proměnné sprites
-        gameObject.GetComponent<SpriteRenderer>().sprite = sprites[sliderCasu.GetComponent<SliderCasu>().casStartu][Random.Range(0, sprites[sliderCasu.GetComponent<SliderCasu>().casStartu].Length)]; //nastaveni random spritu z pole v inspectoru + vyber pole podle obdobi
+        gameObject.GetComponent<SpriteRenderer>().sprite = sprites[ovladacCasu.GetComponent<CestovaniCasem>().momentalniVyvojLidstva][Random.Range(0, sprites[ovladacCasu.GetComponent<CestovaniCasem>().momentalniVyvojLidstva].Length)]; //nastaveni random spritu z pole v inspectoru + vyber pole podle obdobi
     }
 }

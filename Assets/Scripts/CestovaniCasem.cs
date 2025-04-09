@@ -42,6 +42,13 @@ public class CestovaniCasem : MonoBehaviour
                 Destroy(transformy.transform.GetChild(i).gameObject);
             }
 
+            //deaktivace časů
+            for (int i = zCasu; i < 4; i++)
+            {
+                // deaktivace všech časů, ve kterých se momentálně nenacházíme
+                transformy.transform.GetChild(i).gameObject.SetActive(false);
+            }
+
             //postupný vytváření jednotlivých časů
             for (int i = zCasu + 1; i < 4; i++){
                 GameObject objektVytvor = Instantiate(transformy.transform.GetChild(i - 1).gameObject, new Vector3(0, 0, 0), Quaternion.identity, transformy.transform);
@@ -50,11 +57,8 @@ public class CestovaniCasem : MonoBehaviour
                 Prepnuti(i); //volání metody prepnuti pro dannou časovou rovinu
             }
 
-            //deaktivace časů
-            for(int i = zCasu; i < 4; i++){
-                if(i != doCasu) // deaktivace všech časů, ve kterých se momentálně nenacházíme
-                    transformy.transform.GetChild(i).gameObject.SetActive(false);
-            }
+            //aktivace časové roviny, do které se cestuje
+            transformy.transform.GetChild(doCasu).gameObject.SetActive(true);
         }
         else if(doCasu < zCasu){ //Když cestujeme do minulosti
             gameObject.GetComponent<AudioSource>().resource = minSound;

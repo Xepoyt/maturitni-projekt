@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 7568667226528150418}
   - component: {fileID: 101062116845887817}
   - component: {fileID: 2023139775449726056}
+  - component: {fileID: 5306813248906645119}
   m_Layer: 13
   m_Name: dum
   m_TagString: dum
@@ -78,12 +79,12 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 8222600411922846797, guid: f52bf42e77827d14f833517b2faae44c, type: 3}
+  m_Sprite: {fileID: 8222600411922846797, guid: 3fc78c1e7d8eda24488f2b904c9c1120, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 0.96, y: 0.96}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -140,10 +141,26 @@ BoxCollider2D:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
     oldSize: {x: 0.96, y: 0.96}
-    newSize: {x: 1, y: 1}
+    newSize: {x: 0.96, y: 0.96}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
   m_Size: {x: 0.96, y: 0.96}
   m_EdgeRadius: 0
+--- !u!114 &5306813248906645119
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2893802256734549475}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 318b5093f8dd57b40880dd2ee0fe70c2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  drzeno: 0
+  tedChyceno: 0
+  tedPusteno: 0
+  kamera: {fileID: 0}
