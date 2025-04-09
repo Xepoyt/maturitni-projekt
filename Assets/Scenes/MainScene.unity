@@ -830,8 +830,6 @@ PrefabInstance:
       propertyPath: transformy
       value: 
       objectReference: {fileID: 1989141411}
-<<<<<<< HEAD
-=======
     - target: {fileID: 7965810402997904794, guid: 766bf61e2a2b21d4ca337705c18e8950, type: 3}
       propertyPath: vodaPrefab
       value: 
@@ -860,7 +858,6 @@ PrefabInstance:
       propertyPath: vajickoVObjektuPrefab
       value: 
       objectReference: {fileID: 5508991782346939815, guid: 6060bd722412ce04ab0dc52c562ebae5, type: 3}
->>>>>>> AdamUnity
     - target: {fileID: 8189210884930349863, guid: 766bf61e2a2b21d4ca337705c18e8950, type: 3}
       propertyPath: meshZkamery
       value: 
