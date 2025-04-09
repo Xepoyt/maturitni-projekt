@@ -1,9 +1,8 @@
 using UnityEngine;
-using UnityEditor.Animations;
 
 public class KrtekNPC : NPCParentClass
 {
-    public AnimatorController[] animators;
+    public RuntimeAnimatorController[] animators;
     public LayerMask zeme;
 
     public override Vector2 ZpracujCil(){

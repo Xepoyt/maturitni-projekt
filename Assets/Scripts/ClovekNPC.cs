@@ -1,15 +1,15 @@
 using UnityEngine;
+using UnityEngine.Animations;
 using UnityEngine.Audio;
-using UnityEditor.Animations;
 using NUnit.Framework;
 
 public class ClovekNPC : SuchozemecNPC
 {
-    private AnimatorController[][] animators;
-    public AnimatorController[] animatorsPravek;
-    public AnimatorController[] animatorsStredovek;
-    public AnimatorController[] animatorsStoletiPary;
-    public AnimatorController[] animatorsSoucasnost;
+    private RuntimeAnimatorController[][] animators;
+    public RuntimeAnimatorController[] animatorsPravek;
+    public RuntimeAnimatorController[] animatorsStredovek;
+    public RuntimeAnimatorController[] animatorsStoletiPary;
+    public RuntimeAnimatorController[] animatorsSoucasnost;
     public GameObject ovladacCasu;
     int vyvojCloveka;
     int puvodniVyvojCloveka = 0;
@@ -18,7 +18,7 @@ public class ClovekNPC : SuchozemecNPC
         ovladacCasu = GameObject.Find("ovladacCasu"); //naplňuje proměnnou ovladacCasu
         vyvojCloveka = ovladacCasu.GetComponent<CestovaniCasem>().momentalniVyvojLidstva; //získání aktuálního vývoje lidstva z ovladace casu
 
-        animators = new AnimatorController[][]{animatorsPravek, animatorsStredovek, animatorsStoletiPary, animatorsSoucasnost}; //naplnění proměnné animators
+        animators = new RuntimeAnimatorController[][]{animatorsPravek, animatorsStredovek, animatorsStoletiPary, animatorsSoucasnost}; //naplnění proměnné animators
         gameObject.GetComponent<Animator>().runtimeAnimatorController = animators[vyvojCloveka][Random.Range(0, animators[vyvojCloveka].Length)]; //nastaveni random spritu z pole v inspectoru + vyber pole podle obdobi
     }
 

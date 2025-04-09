@@ -1,9 +1,8 @@
 using UnityEngine;
-using UnityEditor.Animations;
 
 public class PtakNPC : NPCParentClass
 {
-    public AnimatorController[] animators;
+    public RuntimeAnimatorController[] animators;
 
     public override Vector2 ZpracujCil()
     {

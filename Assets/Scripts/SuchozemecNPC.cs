@@ -1,12 +1,11 @@
 using Unity.VisualScripting;
-using UnityEditor.Animations;
 using UnityEngine;
 using UnityEngine.Animations;
 using UnityEngine.Audio;
 
 public class SuchozemecNPC : NPCParentClass
 {
-    public AnimatorController[] animators;
+    public RuntimeAnimatorController[] animators;
     public float maxVyskaSchodu = 1;
     public float minDelkaSchodu = 0.2f;
     public float delkaTvora = 1;
