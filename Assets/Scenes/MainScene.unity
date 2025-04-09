@@ -891,6 +891,22 @@ PrefabInstance:
       propertyPath: ovladacCasu
       value: 
       objectReference: {fileID: 1486386323}
+    - target: {fileID: 2375437839295398568, guid: 90c8f9c2db49b0a40b3388c0763255e4, type: 3}
+      propertyPath: m_text
+      value: "Vyberte hl\xEDnu z invent\xE1\u0159e (0/13)"
+      objectReference: {fileID: 0}
+    - target: {fileID: 2375437839295398568, guid: 90c8f9c2db49b0a40b3388c0763255e4, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+    - target: {fileID: 2375437839295398568, guid: 90c8f9c2db49b0a40b3388c0763255e4, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+    - target: {fileID: 2375437839295398568, guid: 90c8f9c2db49b0a40b3388c0763255e4, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3770774637908731710, guid: 90c8f9c2db49b0a40b3388c0763255e4, type: 3}
       propertyPath: m_Name
       value: Canvas

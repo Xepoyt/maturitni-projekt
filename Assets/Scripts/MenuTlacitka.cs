@@ -19,7 +19,11 @@ public class MenuTlacitka : MonoBehaviour
     }
 
     public void HratZmacknuto(){
+        Debug.Log("zmacknuto");
+
         string jmeno = nameInput.text;
+
+        Debug.Log("Jméno hráče: " + jmeno);
 
         if (string.IsNullOrWhiteSpace(jmeno))
         {
@@ -27,11 +31,17 @@ public class MenuTlacitka : MonoBehaviour
             return;
         }
 
+        Debug.Log("Jméno hráče: " + jmeno);
+
         //Uložení jména hráče do PlayerPrefs
         PlayerPrefs.SetString("jmenoHrace", jmeno);
         PlayerPrefs.Save();
 
+        Debug.Log("Jméno hráče uloženo: " + PlayerPrefs.GetString("jmenoHrace"));
+
         SceneManager.LoadScene(1);
+
+        Debug.Log("Načtení scény: " + SceneManager.GetActiveScene().name);
     }
 
     public void DomuZmacknuto()
