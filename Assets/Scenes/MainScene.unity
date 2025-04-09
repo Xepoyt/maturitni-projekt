@@ -830,6 +830,37 @@ PrefabInstance:
       propertyPath: transformy
       value: 
       objectReference: {fileID: 1989141411}
+<<<<<<< HEAD
+=======
+    - target: {fileID: 7965810402997904794, guid: 766bf61e2a2b21d4ca337705c18e8950, type: 3}
+      propertyPath: vodaPrefab
+      value: 
+      objectReference: {fileID: 8976903605441129629, guid: 0a7da4fc23e476542a0a81f5826a02f7, type: 3}
+    - target: {fileID: 7965810402997904794, guid: 766bf61e2a2b21d4ca337705c18e8950, type: 3}
+      propertyPath: zemePrefab
+      value: 
+      objectReference: {fileID: 5641994377896615473, guid: aab453546def31543b416c505aff02a3, type: 3}
+    - target: {fileID: 7965810402997904794, guid: 766bf61e2a2b21d4ca337705c18e8950, type: 3}
+      propertyPath: clovekSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 744f4df59136aa240abf779d262f195f, type: 3}
+    - target: {fileID: 7965810402997904794, guid: 766bf61e2a2b21d4ca337705c18e8950, type: 3}
+      propertyPath: seminkoSound
+      value: 
+      objectReference: {fileID: 8300000, guid: dcb851ec60dd8014ba1e7829a102a1ad, type: 3}
+    - target: {fileID: 7965810402997904794, guid: 766bf61e2a2b21d4ca337705c18e8950, type: 3}
+      propertyPath: vymazatSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 0f973dad2fea05e4ba7d67b1821a1e4d, type: 3}
+    - target: {fileID: 7965810402997904794, guid: 766bf61e2a2b21d4ca337705c18e8950, type: 3}
+      propertyPath: vajickoPrefab
+      value: 
+      objectReference: {fileID: 5508991782346939815, guid: ab595aeac81e05c489496c7faedae023, type: 3}
+    - target: {fileID: 7965810402997904794, guid: 766bf61e2a2b21d4ca337705c18e8950, type: 3}
+      propertyPath: vajickoVObjektuPrefab
+      value: 
+      objectReference: {fileID: 5508991782346939815, guid: 6060bd722412ce04ab0dc52c562ebae5, type: 3}
+>>>>>>> AdamUnity
     - target: {fileID: 8189210884930349863, guid: 766bf61e2a2b21d4ca337705c18e8950, type: 3}
       propertyPath: meshZkamery
       value: 
