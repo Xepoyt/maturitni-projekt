@@ -1,0 +1,28 @@
+{
+    "hraci": [
+        {
+            "jmeno": "Jiří",
+            "splnenoUkolu": 3,
+            "cas": 4.561748504638672,
+            "datum": "09. 04. 2025"
+        },
+        {
+            "jmeno": "Jiří",
+            "splnenoUkolu": 0,
+            "cas": 8.581642150878907,
+            "datum": "09. 04. 2025"
+        },
+        {
+            "jmeno": "d",
+            "splnenoUkolu": 0,
+            "cas": 1.4233561754226685,
+            "datum": "09. 04. 2025"
+        },
+        {
+            "jmeno": "adam padam",
+            "splnenoUkolu": 12,
+            "cas": 153.0482940673828,
+            "datum": "10. 04. 2025"
+        }
+    ]
+}
