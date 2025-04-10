@@ -4,7 +4,15 @@
 TagManager:
   serializedVersion: 3
   tags:
+  - seminko
   - zeme
+  - voda
+  - clovek
+  - krava
+  - ryba
+  - krtek
+  - ptak
+  - dum
   layers:
   - Default
   - TransparentFX
@@ -12,14 +20,14 @@ TagManager:
   - 
   - Water
   - UI
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
+  - Zeme
+  - Voda
+  - Tvor
+  - Tvor_Suchozemec
+  - Seminko
+  - Rostlina
+  - Vajicko
+  - Dum
   - 
   - 
   - 
@@ -39,6 +47,9 @@ TagManager:
   - 
   - 
   m_SortingLayers:
+  - name: pozadi
+    uniqueID: 4008414485
+    locked: 0
   - name: Default
     uniqueID: 0
     locked: 0
