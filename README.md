@@ -136,7 +136,7 @@ Zajišťuje plynulý posun kamery. Výpočet rychlosti posunu využívá kvadrat
 
 1. Klonujte tento repozitář:
    ```bash
-   git clone https://github.com/vasi-autori/maturitni-projekt-time-travel.git
+   git clone https://github.com/Xepoyt/maturitni-projekt.git
    ```
 2. Přepněte se do větve `build` pro spuštění hotové sestavené verze:
    ```bash
